@@ -1,0 +1,18 @@
+[package]
+name = "weewlywall-video"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(windows)'.dependencies]
+tracing = "0.1.44"
+libloading = "0.9.1"
+
+[dependencies]
+raw-window-handle = "0.6.2"
+
+
