@@ -895,7 +895,7 @@ mod tests {
         let items = build_menu_items(true, false, false, &localized);
         assert_eq!(items[0].label, encode_wide("打开 weewlywall"));
         assert_eq!(items[2].label, encode_wide("暂停"));
-        assert_eq!(items[3].label, encode_wide("é™éŸ³"));
+        assert_eq!(items[3].label, encode_wide("静音"));
         assert_eq!(items[4].label, encode_wide("下一张壁纸"));
         assert_eq!(items[5].label, encode_wide("重新加载"));
         assert_eq!(items[7].label, encode_wide("退出"));
