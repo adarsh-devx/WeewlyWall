@@ -214,7 +214,7 @@
     applyLanguage(desired);
   }
 
-  const LIB_TYPES = ["Scene", "Video", "Web", "Application", "Live2D"];
+  const LIB_TYPES = ["Scene", "Video", "Web", "Application", "Live2D", "Image", "GIF"];
   const WE_RATINGS = ["Everyone", "Questionable", "Mature"];
   const WE_GENRES = [
     "Abstract",
@@ -331,6 +331,7 @@
     ctxTargetKey: null,
     sortBy: "title",
     density: "medium",
+    mediaMode: "video",
     search: "",
     draftProps: {},
     extraDirsDraft: [],
@@ -1185,10 +1186,30 @@
     post({ cmd: "downloadExternalWallpaper", item, apply: true });
   }
 
+  function isStaticWallpaper(w) {
+    return String((w && w.wallpaperType) || "").toLowerCase() === "image";
+  }
+
+  function renderMediaModeCounts() {
+    const scope = state.view === "favorites"
+      ? state.library.filter((w) => w.isFavorite)
+      : state.library;
+    let staticCount = 0;
+    for (const w of scope) {
+      if (isStaticWallpaper(w)) staticCount += 1;
+    }
+    const videoCount = scope.length - staticCount;
+    const videoEl = document.getElementById("count-video");
+    const staticEl = document.getElementById("count-static");
+    if (videoEl) videoEl.textContent = String(videoCount);
+    if (staticEl) staticEl.textContent = String(staticCount);
+  }
+
   function renderNavCounts() {
     document.getElementById("nav-count").textContent = String(state.library.length);
     const favCount = state.library.filter((w) => w.isFavorite).length;
     document.getElementById("nav-fav-count").textContent = String(favCount);
+    renderMediaModeCounts();
   }
 
   function renderTopLiveStatus() {
@@ -1231,11 +1252,16 @@
         const hayId = `${w.id || ""} ${w.workshopId || ""} ${w.path || ""} ${w.title || ""}`.toLowerCase();
         return hayId.includes(idQ);
       }
+      if (state.mediaMode === "static") {
+        if (!isStaticWallpaper(w)) return false;
+      } else if (isStaticWallpaper(w)) {
+        return false;
+      }
       if (f.audioOnly && !w.audioReactive) return false;
       if (f.mediaOnly && !w.mediaIntegration) return false;
       if (f.customizableOnly && (!w.properties || w.properties.length === 0)) return false;
       if (f.hideAnime && (w.tags || []).some((t) => String(t).toLowerCase() === "anime")) return false;
-      if (f.types.size > 0 && !f.types.has(w.wallpaperType)) return false;
+      if (f.types.size > 0 && f.types.size < LIB_TYPES.length && !f.types.has(w.wallpaperType)) return false;
       if (f.ratings.size < WE_RATINGS.length) {
         const rating = w.contentRating || "Everyone";
         if (!f.ratings.has(rating)) return false;
@@ -1459,6 +1485,7 @@
   }
 
   function renderGrid() {
+    renderMediaModeCounts();
     const grid = document.getElementById("wallpaper-grid");
     const empty = document.getElementById("empty-state");
     const emptyTitle = document.getElementById("empty-title");
@@ -2730,6 +2757,20 @@
     });
     document.getElementById("btn-open-logs").addEventListener("click", () => {
       post({ cmd: "openLogsFolder" });
+    });
+
+    document.querySelectorAll("#media-mode-group .win-seg").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextMode = btn.dataset.mediaMode === "static" ? "static" : "video";
+        if (state.mediaMode === nextMode) return;
+        state.mediaMode = nextMode;
+        document.querySelectorAll("#media-mode-group .win-seg").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        renderGrid();
+      });
     });
 
     document.querySelectorAll("#density-group .win-seg").forEach((btn) => {
