@@ -1,0 +1,41 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007 (GPL-3.0-only)
+
+Copyright (C) 2026 weewlywall Contributors
+
+weewlywall is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, version 3 of the License ONLY (SPDX: GPL-3.0-only).
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+------------------------------------------------------------------------------
+Permissions & Conditions Summary (Non-Legal Reference)
+------------------------------------------------------------------------------
+You are free to:
+  - Use the software for any purpose.
+  - Study and modify the source code.
+  - Share verbatim copies of the software.
+  - Distribute modified versions of the software.
+
+Under the following conditions:
+  - License and copyright notices must be preserved.
+  - Modified versions must be clearly marked as changed.
+  - Complete corresponding source code must be made available under the same
+    license (GPL-3.0-only) when conveying binaries or modified versions.
+  - No warranty is provided.
+
+------------------------------------------------------------------------------
+Official Full License Text & Source Code
+------------------------------------------------------------------------------
+The complete, authoritative text of the GNU General Public License Version 3
+is published by the Free Software Foundation at:
+  https://www.gnu.org/licenses/gpl-3.0.txt
+
+The complete corresponding source code for weewlywall is available at:
+  https://github.com/adarsh-devx/weewlywall
+
+For third-party library and runtime attributions (including LGPL-2.1-or-later
+`libmpv-2.dll` and Microsoft Edge WebView2), see THIRD_PARTY_NOTICES.txt.

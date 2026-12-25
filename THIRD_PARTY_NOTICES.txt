@@ -1,0 +1,123 @@
+================================================================================
+THIRD-PARTY SOFTWARE NOTICES AND ATTRIBUTION — weewlywall
+================================================================================
+
+weewlywall (v1.0.0) is licensed under the GNU General Public License, Version 3
+(GPL-3.0-only). See the LICENSE file in this directory for details.
+
+Complete corresponding source code:
+https://github.com/adarsh-devx/weewlywall
+
+This file lists third-party runtime components, open-source libraries, and
+external services used or optionally loaded by weewlywall. Each component
+remains the property of its respective authors and is governed by its own
+license terms.
+
+--------------------------------------------------------------------------------
+1. BUNDLED / PINNED RUNTIME COMPONENTS
+--------------------------------------------------------------------------------
+
+libmpv (mpv-winbuild LGPL build)
+  File:        bin\libmpv-2.dll
+  Pinned Tag:  2026-12-19-af46702b05
+  Archive:     mpv-dev-lgpl-x86_64-20261219-git-af46702b05.7z
+  Archive SHA: af91fbd64da407caa519c5df7ac045e7306bba08fe71e839b154d835d08012c3
+  DLL SHA-256: cf0c240d16cb0c0761c700e9f1ba0a93f0722b77e2241b6521c1cd625665d069
+  Source:      https://github.com/zhongfly/mpv-winbuild
+  Upstream:    https://mpv.io/ (https://github.com/mpv-player/mpv)
+  License:     LGPL-2.1-or-later (and underlying FFmpeg / codec library terms)
+  Integration: Dynamically loaded at runtime via `libloading` by
+               `weewlywall-tools.exe` for hardware-accelerated video playback
+               (D3D11 / DXVA2 / D3D11VA). You may replace `bin\libmpv-2.dll`
+               with a compatible LGPL build.
+
+--------------------------------------------------------------------------------
+2. SYSTEM RUNTIME DEPENDENCIES (NOT BUNDLED)
+--------------------------------------------------------------------------------
+
+Microsoft Edge WebView2 Runtime
+  Vendor:      Microsoft Corporation
+  Source:      https://developer.microsoft.com/en-us/microsoft-edge/webview2/
+  License:     Microsoft Edge WebView2 Runtime License Terms
+  Integration: Used via `wry` for the desktop manager UI and optional HTML/Web
+               wallpapers. Destroyed when closing the manager window to the
+               system tray to minimize background memory usage.
+
+Windows OS APIs (Direct3D 11/12, DXGI, Media Foundation, WinHTTP, DWM, Shell)
+  Vendor:      Microsoft Corporation
+  Integration: Accessed via the official `windows` Rust crate.
+
+--------------------------------------------------------------------------------
+3. DIRECT RUST CRATE DEPENDENCIES
+--------------------------------------------------------------------------------
+
+The following open-source Rust crates are directly depended on by the
+weewlywall workspace (`crates/*/Cargo.toml`). Full license texts and exact
+resolved transitive versions are available in `Cargo.lock` and on crates.io.
+
+  Crate                 Version   Typical License      Purpose
+  --------------------- --------- -------------------- ----------------------------------
+  ctrlc                 3.5.4     MIT OR Apache-2.0    Ctrl-C signal handling (worker)
+  fontdue               0.9.5     MIT OR Apache-2.0    Text rasterization in Scene render
+  image                 0.25.10   MIT OR Apache-2.0    Image decoding & thumbnailing
+  libloading            0.9.1     ISC                  Dynamic loading of libmpv-2.dll
+  lz4_flex              0.14.2    MIT                  LZ4 decompression for .pkg assets
+  mocari                0.4.3     MIT / Apache-2.0*    Live2D Cubism model support
+  naga                  31.0.1    MIT OR Apache-2.0    GLSL -> WGSL shader translation
+  pollster              1.0.3     Apache-2.0 OR MIT    Minimal async executor for wgpu
+  raw-window-handle     0.6.2     MIT OR Apache-2.0    Cross-platform native window handles
+  rodio                 0.23.0    MIT OR Apache-2.0    Wallpaper audio playback
+  rquickjs              0.15.0    MIT                  QuickJS script engine (Scene scripts)
+  serde                 1.0.230   MIT OR Apache-2.0    Serialization / deserialization
+  serde_json            1.0.157   MIT OR Apache-2.0    JSON config & IPC payloads
+  sevenz-rust2          0.28.0    Apache-2.0           7z archive import support
+  tracing               0.1.44    MIT                  Structured diagnostic logging
+  tracing-subscriber    0.3.23    MIT                  Log formatting & filtering
+  wgpu                  31.0.1    MIT OR Apache-2.0    GPU abstraction (DX12 / Vulkan)
+  windows               0.101.0   MIT OR Apache-2.0    Official Win32 / WinRT bindings
+  windows (hal_windows) 0.62.2    MIT OR Apache-2.0    D3D12 interop with wgpu-hal
+  winresource           0.1.34    MIT                  Windows executable icon/version info
+  wry                   0.58.2    Apache-2.0 OR MIT    WebView2 host wrapper
+  zip                   9.9.0     MIT                  ZIP archive import support
+
+  * Please verify the exact license metadata for `mocari` and all transitive
+    dependencies via `cargo metadata` or their respective crates.io pages.
+
+--------------------------------------------------------------------------------
+4. BUILD & PACKAGING TOOLS (BUILD-TIME ONLY)
+--------------------------------------------------------------------------------
+
+WiX Toolset
+  Source:      https://wixtoolset.org/
+  License:     MS-RL (WiX Toolset v3/v4/v5) / see WiX release terms
+  Usage:       Generates the optional Windows `.msi` setup installer from
+               `installer\weewlywall.wxs`.
+
+Rust Compiler & Cargo
+  Source:      https://www.rust-lang.org/
+  License:     MIT OR Apache-2.0
+  Usage:       Compiles `weewlywall.exe` and `weewlywall-tools.exe`
+               (`stable-x86_64-pc-windows-msvc`).
+
+--------------------------------------------------------------------------------
+5. EXTERNAL WALLPAPER SOURCES & TRADEMARKS
+--------------------------------------------------------------------------------
+
+- Steam and Wallpaper Engine are trademarks of their respective owners
+  (Valve Corporation / Wallpaper Engine Team). weewlywall is an independent,
+  unofficial project and is not affiliated with, endorsed by, or sponsored by
+  Valve Corporation or Wallpaper Engine.
+- Wallpapers discovered through external sources (e.g., in the "Get Now" tab)
+  are hosted by their respective providers and remain the intellectual property
+  of their creators. Users are responsible for complying with the terms and
+  licenses of any wallpaper content they download or import.
+- All product names, logos, and brands mentioned in this application or its
+  documentation belong to their respective owners.
+
+--------------------------------------------------------------------------------
+6. DISCLAIMER OF WARRANTY
+--------------------------------------------------------------------------------
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
