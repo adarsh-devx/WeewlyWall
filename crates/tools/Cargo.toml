@@ -1,0 +1,26 @@
+[package]
+name = "weewlywall-tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "weewlywall-tools"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+weewlywall-audio = { path = "../audio" }
+weewlywall-pkg = { path = "../pkg" }
+weewlywall-render = { path = "../render" }
+weewlywall-scene = { path = "../scene" }
+
+[target.'cfg(windows)'.dependencies]
+weewlywall-desktop-host = { path = "../desktop-host" }
+ctrlc = "3.5.4"
+weewlywall-video = { path = "../video" }
+weewlywall-web = { path = "../web" }
+serde_json = "1.0.157"
