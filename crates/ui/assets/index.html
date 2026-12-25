@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>weewlywall</title>
+  <link rel="stylesheet" href="https://weewlywallui.localhost/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Single-Row Wallpaper Engine Folder-Tab Header (Zero Duplicate Logo!) -->
+    <header class="we-header">
+      <div class="header-tab-row">
+        <nav class="folder-tabs" role="tablist" aria-label="Primary Navigation" data-i18n-aria-label="nav.primaryAria">
+          <button class="folder-tab is-active" data-view="installed" role="tab" aria-selected="true">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45">
+              <rect x="1.8" y="2.6" width="12.4" height="10.8" rx="1.4"/>
+              <circle cx="5.4" cy="6.2" r="1.15" fill="currentColor" stroke="none"/>
+              <path d="M2.2 11.6L5.8 8.2L8.6 10.6L11 8.5L13.8 11.4" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="nav.installed">Installed</span>
+            <span class="tab-count" id="nav-count">0</span>
+          </button>
+
+          <button class="folder-tab" data-view="favorites" role="tab" aria-selected="false">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45">
+              <path d="M8 2.2L9.75 5.75L13.7 6.32L10.85 9.1L11.52 13.02L8 11.17L4.48 13.02L5.15 9.1L2.3 6.32L6.25 5.75L8 2.2Z" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="nav.favorites">Favorites</span>
+            <span class="tab-count" id="nav-fav-count">0</span>
+          </button>
+
+          <button class="folder-tab" data-view="discover" role="tab" aria-selected="false">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45">
+              <circle cx="8" cy="8" r="6"/>
+              <polygon points="10.7,5.3 9.1,9.1 5.3,10.7 6.9,6.9" fill="currentColor" stroke="none"/>
+            </svg>
+            <span data-i18n="nav.discover">Get Now</span>
+          </button>
+        </nav>
+
+        <div class="header-right-bar">
+          <div class="header-controls">
+            <button class="header-update-pill" id="btn-header-update" hidden title="A new weewlywall release is available — click to review and install" data-i18n-title="header.updateAvailableTitle">
+              <span class="update-pulse-dot" id="header-update-dot"></span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+                <path d="M8 2.5V10.5M4.8 7.5L8 10.7L11.2 7.5M3 13.5H13" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="header-update-label" data-i18n="header.update">Update</span>
+            </button>
+
+            <div class="transport-group">
+              <button class="win-icon-btn" id="btn-pause" title="Pause / Resume (Space)" data-i18n-title="player.pauseResumeTitle" disabled>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor" id="icon-pause">
+                  <rect x="3" y="2.2" width="2.8" height="9.6" rx="0.8"/><rect x="8.2" y="2.2" width="2.8" height="9.6" rx="0.8"/>
+                </svg>
+              </button>
+              <button class="win-icon-btn" id="btn-mute" title="Mute / Unmute Audio" data-i18n-title="player.muteUnmuteTitle">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" id="icon-mute">
+                  <path d="M2.5 6H5.3L9 3.2V12.8L5.3 10H2.5V6Z" fill="currentColor" stroke="none"/>
+                  <path d="M11.3 5.3C12.2 6.1 12.7 7 12.7 8C12.7 9 12.2 9.9 11.3 10.7" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button class="win-icon-btn" id="btn-reload" title="Reload Active Wallpaper" data-i18n-title="player.reloadTitle" disabled>
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1" stroke-linecap="round"/>
+                  <path d="M12.5 1.8V4.6H9.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="win-icon-btn" id="btn-next-wp" title="Next Wallpaper (Ctrl+Alt+N)" data-i18n-title="player.nextTitle">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+                  <polygon points="2.5,3 10,8 2.5,13"/>
+                  <rect x="11.2" y="3" width="2.2" height="10" rx="0.6"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="header-sep"></div>
+
+            <div class="import-wrap">
+              <button class="util-tab" id="btn-import" aria-haspopup="menu" aria-expanded="false" aria-label="Import" data-i18n-aria-label="header.import" title="Add local video, image, web, app, scene, or Live2D (.model3.json) wallpapers" data-i18n-title="header.importTitle">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55">
+                  <path d="M8 3.2V12.8M3.2 8H12.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <div class="import-menu" id="import-menu" hidden role="menu">
+                <button class="import-item" id="btn-import-file" role="menuitem">
+                  <svg class="import-item-svg" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <path d="M3.5 2.2H9.2L12.5 5.5V13.8H3.5V2.2Z" stroke-linejoin="round"/>
+                    <path d="M9 2.4V5.7H12.3"/>
+                  </svg>
+                  <span data-i18n="header.importFile">Import File or Archive…</span>
+                </button>
+                <button class="import-item" id="btn-import-folder" role="menuitem">
+                  <svg class="import-item-svg" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <path d="M2 3.8H6.3L7.8 5.3H14V12.6H2V3.8Z" stroke-linejoin="round"/>
+                  </svg>
+                  <span data-i18n="header.importFolder">Import Folder…</span>
+                </button>
+                <div class="import-menu-sep"></div>
+                <button class="import-item" id="btn-import-library-dir" role="menuitem">
+                  <svg class="import-item-svg" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <path d="M2 4.2H6L7.4 5.6H14V12.2H2V4.2Z" stroke-linejoin="round"/>
+                    <path d="M8 7.3V10.7M6.3 9H9.7" stroke-linecap="round"/>
+                  </svg>
+                  <span data-i18n="header.linkLibraryFolder">Link Library Folder…</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <nav class="folder-tabs folder-tabs-right" role="tablist" aria-label="Workspace Navigation" data-i18n-aria-label="nav.workspaceAria">
+            <button class="folder-tab" data-view="displays" role="tab" aria-selected="false" aria-label="Displays" data-i18n-aria-label="nav.displays" title="Displays" data-i18n-title="nav.displays">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45">
+                <rect x="1.8" y="2.6" width="12.4" height="8.4" rx="1.2"/>
+                <path d="M5.4 13.4H10.6M8 11V13.4" stroke-linecap="round"/>
+              </svg>
+            </button>
+
+            <button class="folder-tab" data-view="settings" role="tab" aria-selected="false" aria-label="Settings" data-i18n-aria-label="nav.settings" title="Settings" data-i18n-title="nav.settings">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Surface -->
+    <div class="content-frame">
+      <!-- View 1: Installed & Favorites Library -->
+      <main class="view view-split is-active" id="view-library">
+        <section class="library-pane">
+          <div class="command-bar">
+            <div class="we-search">
+              <input type="text" id="search-input" placeholder="Search wallpapers or ID  (/)" data-i18n-placeholder="library.searchPlaceholder" autocomplete="off" spellcheck="false" />
+              <button class="search-clear" id="search-clear" title="Clear" data-i18n-title="common.clear" hidden>&times;</button>
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L13.8 13.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <button class="filter-toggle-btn" id="btn-lib-filters" aria-label="Filter Results" data-i18n-aria-label="filter.results" title="Toggle Filter Results sidebar" data-i18n-title="library.toggleFilterTitle">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 4H14M4 8H12M6 12H10" stroke-linecap="round"/>
+              </svg>
+            </button>
+
+            <div class="toolbar-spacer"></div>
+
+            <div class="density-group" id="density-group" title="Thumbnail size" data-i18n-title="library.thumbnailSizeTitle">
+              <button class="win-seg" data-density="compact" data-i18n="density.s">S</button>
+              <button class="win-seg is-active" data-density="medium" data-i18n="density.m">M</button>
+              <button class="win-seg" data-density="large" data-i18n="density.l">L</button>
+            </div>
+
+            <button class="win-icon-btn" id="btn-refresh" title="Rescan Steam Workshop &amp; library folders" data-i18n-title="library.rescanTitle">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1" stroke-linecap="round"/>
+                <path d="M12.5 1.8V4.6H9.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pane-body-row">
+            <!-- Collapsible Wallpaper Engine "Filter Results" Sidebar (Installed) -->
+            <aside class="filter-drawer" id="lib-filter-drawer" hidden>
+              <button class="win-btn-accent filter-reset-btn" id="lib-filter-reset" data-i18n="filter.reset">Reset Filters</button>
+
+              <fieldset class="filter-box">
+                <legend data-i18n="filter.showOnly">Show only:</legend>
+                <label class="we-check"><input type="checkbox" id="lib-f-audio" /><span data-i18n="filter.audioResponsive">Audio Responsive</span></label>
+                <label class="we-check"><input type="checkbox" id="lib-f-media" /><span data-i18n="filter.mediaIntegration">Media Integration</span></label>
+                <label class="we-check"><input type="checkbox" id="lib-f-custom" /><span data-i18n="filter.customizable">Customizable</span></label>
+                <label class="we-check"><input type="checkbox" id="lib-f-hide-anime" /><span data-i18n="filter.hideAnime">Hide Anime</span></label>
+              </fieldset>
+
+              <details class="filter-sec" open>
+                <summary data-i18n="filter.type">Type</summary>
+                <div class="filter-opts" id="lib-f-types"></div>
+              </details>
+
+              <details class="filter-sec">
+                <summary data-i18n="filter.ageRating">Age Rating</summary>
+                <div class="filter-opts" id="lib-f-ratings"></div>
+              </details>
+
+              <details class="filter-sec" open>
+                <summary data-i18n="filter.genreTags">Genre / Tags</summary>
+                <div class="filter-links">
+                  <button class="link-btn" id="lib-tags-all" data-i18n="filter.all">All</button>
+                  <button class="link-btn" id="lib-tags-none" data-i18n="filter.none">None</button>
+                </div>
+                <div class="filter-opts" id="lib-f-tags"></div>
+              </details>
+            </aside>
+
+            <div class="grid-scroll" id="grid-scroll">
+              <div class="wallpaper-grid is-medium" id="wallpaper-grid"></div>
+              <div class="empty-state" id="empty-state" hidden>
+                <div class="empty-title" id="empty-title" data-i18n="library.emptyTitle">No wallpapers found</div>
+                <div class="empty-sub" id="empty-sub" data-i18n="library.emptySub">Adjust your filters or click Import to add local wallpapers.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Popup Inspector Backdrop & Panel (Installed / Favorites) -->
+        <div class="inspector-backdrop" id="inspector-backdrop" hidden></div>
+        <aside class="inspector" id="inspector" role="dialog" aria-modal="true" aria-label="Wallpaper details">
+          <div class="inspector-empty" id="inspector-empty">
+            <div class="inspector-empty-title" data-i18n="inspector.emptyTitle">Select a wallpaper</div>
+            <p data-i18n="inspector.emptyHint">Click any tile to inspect properties, or double-click to apply immediately.</p>
+          </div>
+
+          <div class="inspector-body" id="inspector-body" hidden>
+            <div class="insp-preview-wrap">
+              <img id="insp-preview" class="insp-preview" alt="" />
+              <div class="insp-preview-fallback" id="insp-preview-fallback" hidden data-i18n="inspector.noPreview">NO PREVIEW</div>
+              <button class="insp-close-btn" id="btn-insp-close" title="Close" data-i18n-title="common.close" aria-label="Close">&times;</button>
+              <button class="insp-fav-btn" id="btn-insp-fav" title="Toggle Favorite" data-i18n-title="inspector.toggleFavoriteTitle">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M8 2.2L9.75 5.75L13.7 6.32L10.85 9.1L11.52 13.02L8 11.17L4.48 13.02L5.15 9.1L2.3 6.32L6.25 5.75L8 2.2Z" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="insp-header">
+              <h2 class="insp-title" id="insp-title" data-i18n="inspector.wallpaper">Wallpaper</h2>
+              <div class="insp-meta-row">
+                <span class="meta-chip" id="insp-type" data-i18n="type.scene">Scene</span>
+                <span class="meta-chip" id="insp-source" data-i18n="source.workshop">Workshop</span>
+                <span class="meta-chip is-accent" id="insp-audio-badge" hidden data-i18n="inspector.audioBadge">Audio</span>
+                <span class="meta-chip is-green" id="insp-media-badge" hidden data-i18n="inspector.mediaBadge">Media</span>
+              </div>
+            </div>
+
+            <div class="insp-card">
+              <div class="monitor-row">
+                <label for="insp-monitor" data-i18n="inspector.display">Display</label>
+                <select id="insp-monitor" class="win-select"></select>
+              </div>
+              <div class="action-buttons">
+                <button class="win-btn-accent" id="btn-apply" data-i18n="inspector.applyWallpaper">Apply</button>
+                <button class="win-btn" id="btn-stop" title="Stop active wallpaper" data-i18n-title="inspector.stopTitle" data-i18n="inspector.stop">Stop</button>
+                <button class="win-icon-btn" id="btn-open-folder" title="Open in File Explorer" data-i18n-title="inspector.openFolderTitle">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35">
+                    <path d="M2 4.2H6.4L7.9 5.7H14V12.5H2V4.2Z" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button class="win-icon-btn is-danger-hover" id="btn-insp-delete" aria-label="Remove" title="Remove" data-i18n-title="common.remove">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35">
+                    <path d="M3 4.5H13M6 4.5V3.1C6 2.8 6.2 2.5 6.6 2.5H9.4C9.8 2.5 10 2.8 10 3.1V4.5M4.3 4.5L4.9 13C4.9 13.3 5.2 13.5 5.5 13.5H10.5C10.8 13.5 11.1 13.3 11.1 13L11.7 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M6.8 7V11M9.2 7V11" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="we-assets-warn" id="wp-we-assets-warn" hidden>
+              <div class="we-assets-warn-text">
+                <strong data-i18n="inspector.weAssetsMissingTitle">Wallpaper Engine assets not found.</strong> <span data-i18n="inspector.weAssetsMissingBody">Stock Scene effects and particle textures will use simplified fallbacks.</span>
+              </div>
+              <button class="win-btn btn-sm" id="btn-locate-we-assets" data-i18n="inspector.locateWeAssets">Locate in Settings</button>
+            </div>
+
+            <div class="props-section">
+              <div class="props-header">
+                <span class="section-heading" data-i18n="inspector.properties">Properties</span>
+                <span class="props-count" id="props-count"></span>
+              </div>
+
+              <div class="wp-audio-card" id="wp-audio-card" hidden>
+                <div class="prop-row">
+                  <div class="prop-label-col">
+                    <div class="prop-label" data-i18n="inspector.wallpaperAudio">Wallpaper Audio</div>
+                    <div class="prop-sub" id="wp-audio-sub" data-i18n="inspector.audioSub">Enable music &amp; sound effects</div>
+                  </div>
+                  <label class="win-toggle">
+                    <input type="checkbox" id="wp-audio-enabled" checked />
+                    <span class="win-toggle-track"></span>
+                  </label>
+                </div>
+                <div class="prop-row is-stacked" id="wp-audio-vol-row">
+                  <div class="prop-label" data-i18n="inspector.volume">Volume</div>
+                  <div class="prop-slider-wrap">
+                    <input type="range" class="win-slider" id="wp-audio-vol" min="0" max="100" step="1" value="100" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="wp-display-card" id="wp-display-card" hidden>
+                <div class="prop-row">
+                  <div class="prop-label" data-i18n="inspector.alignment">Alignment</div>
+                  <select id="wp-alignment" class="win-select win-select-sm">
+                    <option value="cover" data-i18n="inspector.alignCover">Cover (Fill)</option>
+                    <option value="contain" data-i18n="inspector.alignContain">Contain (Fit)</option>
+                    <option value="stretch" data-i18n="inspector.alignStretch">Stretch</option>
+                    <option value="center" data-i18n="inspector.alignCenter">Center (1:1)</option>
+                  </select>
+                </div>
+              </div>
+
+              <details class="wp-color-card" id="wp-color-card" hidden>
+                <summary class="wp-color-summary">
+                  <span data-i18n="inspector.colorTone">Color &amp; Tone</span>
+                  <button type="button" class="win-btn btn-xs" id="btn-wp-color-reset" data-i18n="common.reset">Reset</button>
+                </summary>
+                <div class="wp-color-body">
+                  <div class="prop-row is-stacked">
+                    <div class="prop-label" data-i18n="inspector.saturation">Saturation</div>
+                    <div class="prop-slider-wrap">
+                      <input type="range" class="win-slider" id="wp-saturation" min="0" max="2" step="0.05" value="1" />
+                      <span class="mono-val" id="wp-saturation-val">100%</span>
+                    </div>
+                  </div>
+                  <div class="prop-row is-stacked">
+                    <div class="prop-label" data-i18n="inspector.hue">Hue</div>
+                    <div class="prop-slider-wrap">
+                      <input type="range" class="win-slider" id="wp-hue" min="-180" max="180" step="1" value="0" />
+                      <span class="mono-val" id="wp-hue-val">0°</span>
+                    </div>
+                  </div>
+                  <div class="prop-row is-stacked">
+                    <div class="prop-label" data-i18n="inspector.brightness">Brightness</div>
+                    <div class="prop-slider-wrap">
+                      <input type="range" class="win-slider" id="wp-brightness" min="0" max="2" step="0.05" value="1" />
+                      <span class="mono-val" id="wp-brightness-val">100%</span>
+                    </div>
+                  </div>
+                  <div class="prop-row is-stacked">
+                    <div class="prop-label" data-i18n="inspector.contrast">Contrast</div>
+                    <div class="prop-slider-wrap">
+                      <input type="range" class="win-slider" id="wp-contrast" min="0" max="2" step="0.05" value="1" />
+                      <span class="mono-val" id="wp-contrast-val">100%</span>
+                    </div>
+                  </div>
+                  <div class="prop-row is-stacked">
+                    <div class="prop-label" data-i18n="inspector.gamma">Gamma</div>
+                    <div class="prop-slider-wrap">
+                      <input type="range" class="win-slider" id="wp-gamma" min="0.25" max="2.5" step="0.05" value="1" />
+                      <span class="mono-val" id="wp-gamma-val">1.00</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="wp-playlist-card" id="wp-playlist-card" hidden>
+                <div class="prop-row">
+                  <div class="prop-label" data-i18n="inspector.playlist">Playlist</div>
+                  <div class="wp-playlist-inline">
+                    <select id="wp-playlist-select" class="win-select win-select-sm"></select>
+                    <button class="win-btn btn-sm" id="btn-wp-playlist-toggle" data-i18n="common.add">Add</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="props-list" id="props-list"></div>
+              <div class="props-footer" id="props-footer" hidden>
+                <button class="win-btn-accent btn-sm" id="btn-save-props" data-i18n="inspector.applyChanges">Apply Changes</button>
+                <button class="win-btn btn-sm" id="btn-reset-props" data-i18n="common.reset">Reset</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- View 2: Discover -->
+      <main class="view view-split" id="view-discover">
+        <section class="library-pane">
+          <div class="command-bar discover-command-bar">
+            <div class="we-search" id="ws-search-wrap">
+              <input type="text" id="ws-search-input" placeholder="Search free 4K live wallpapers (e.g. anime, nature, cyberpunk)…" data-i18n-placeholder="discover.motionbgsPlaceholder" autocomplete="off" spellcheck="false" />
+              <button class="search-clear" id="ws-search-clear" title="Clear" data-i18n-title="common.clear" hidden>&times;</button>
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L13.8 13.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <button class="win-btn-accent" id="ws-btn-search" data-i18n="discover.search">Search</button>
+
+            <div class="toolbar-spacer"></div>
+
+            <div class="pager" id="ws-pager">
+              <button class="win-btn btn-sm" id="ws-prev" disabled data-i18n="common.prev">Prev</button>
+              <span class="pager-label" id="ws-page-label" data-i18n="common.pagePlaceholder">Page 1</span>
+              <button class="win-btn btn-sm" id="ws-next" disabled data-i18n="common.next">Next</button>
+            </div>
+          </div>
+
+          <div class="pane-body-row">
+            <div class="grid-scroll" id="ws-grid-scroll">
+              <div class="ws-loading" id="ws-loading" hidden data-i18n="discover.loading">Loading live wallpapers…</div>
+              <div class="wallpaper-grid is-medium" id="ws-grid"></div>
+              <div class="empty-state" id="ws-empty" hidden>
+                <div class="empty-title" id="ws-empty-title" data-i18n="discover.emptyTitle">No results</div>
+                <div class="empty-sub" id="ws-empty-sub" data-i18n="discover.emptySub">Try a different keyword.</div>
+                <button class="win-btn btn-sm" id="ws-btn-retry" hidden data-i18n="common.retry">Retry</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Popup Discover Item Inspector -->
+        <div class="inspector-backdrop" id="ws-inspector-backdrop" hidden></div>
+        <aside class="inspector" id="ws-inspector" role="dialog" aria-modal="true" aria-label="Wallpaper details">
+          <div class="inspector-empty" id="ws-insp-empty">
+            <div class="inspector-empty-title" data-i18n="discover.inspectorTitle">Get Now</div>
+            <p data-i18n="discover.inspectorHint">Select any wallpaper to inspect details and download it.</p>
+          </div>
+
+          <div class="inspector-body" id="ws-insp-body" hidden>
+            <div class="insp-preview-wrap">
+              <img id="ws-insp-preview" class="insp-preview" alt="" />
+              <button class="insp-close-btn" id="btn-ws-insp-close" title="Close" data-i18n-title="common.close" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="insp-header">
+              <h2 class="insp-title" id="ws-insp-title" data-i18n="workshop.itemTitle">Title</h2>
+              <div class="insp-meta-row">
+                <span class="meta-chip" id="ws-insp-type" data-i18n="type.scene">Scene</span>
+                <span class="meta-chip" id="ws-insp-res" hidden>4K</span>
+                <span class="meta-chip" id="ws-insp-size">0 MB</span>
+                <span class="meta-chip" id="ws-insp-subs" data-i18n="workshop.subscribersPlaceholder">0 subs</span>
+              </div>
+            </div>
+
+            <div class="insp-card">
+              <div class="action-buttons">
+                <button class="win-btn-accent" id="ws-btn-subscribe" data-i18n="workshop.subscribeSteam">Subscribe in Steam</button>
+                <button class="win-btn" id="ws-btn-browser" title="Open wallpaper page in your web browser" data-i18n-title="discover.browserTitle" data-i18n="discover.browser">Browser</button>
+              </div>
+              <div class="ws-dl-progress" id="ws-dl-progress" hidden>
+                <div class="ws-dl-top">
+                  <span class="ws-dl-stage-wrap">
+                    <span class="ws-dl-spinner" aria-hidden="true"></span>
+                    <span class="ws-dl-stage" id="ws-dl-stage" data-i18n="download.connecting">Connecting…</span>
+                  </span>
+                  <span class="ws-dl-pct" id="ws-dl-pct">0%</span>
+                </div>
+                <div class="ws-dl-track">
+                  <div class="ws-dl-fill" id="ws-dl-fill"></div>
+                </div>
+                <div class="ws-dl-meta" id="ws-dl-bytes" data-i18n="download.preparing">Preparing download…</div>
+              </div>
+              <p class="ws-hint" id="ws-insp-hint" data-i18n="workshop.downloadHint">
+                Downloads directly to your library.
+              </p>
+            </div>
+
+            <div class="ws-desc" id="ws-insp-desc"></div>
+            <div class="ws-tags" id="ws-insp-tags"></div>
+            <div class="meta-mono" id="ws-insp-id"></div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- View 3: Displays Topology -->
+      <main class="view view-scroll" id="view-displays">
+        <div class="page-container">
+          <div class="page-head-row">
+            <div>
+              <h1 class="page-title" data-i18n="displays.title">Displays</h1>
+              <p class="page-subtitle" data-i18n="displays.subtitle">Choose a layout mode or select a monitor to assign a wallpaper</p>
+            </div>
+            <div class="header-actions">
+              <select class="win-select" id="displays-default-monitor" aria-label="Default display" data-i18n-aria-label="displays.defaultDisplayAria" title="Default target display" data-i18n-title="displays.defaultDisplayTitle"></select>
+              <div class="win-pivot" id="display-mode-pivot" title="Multi-monitor layout" data-i18n-title="displays.layoutTitle">
+                <button class="win-seg is-active" data-display-mode="per_monitor" data-i18n="displays.perDisplay">Per Display</button>
+                <button class="win-seg" data-display-mode="clone" data-i18n="displays.clone">Clone</button>
+                <button class="win-seg" data-display-mode="span" data-i18n="displays.spanAll">Span All</button>
+              </div>
+              <button class="win-btn" id="btn-refresh-displays" data-i18n="common.refresh">Refresh</button>
+            </div>
+          </div>
+
+          <section class="win-card">
+            <div class="monitor-canvas" id="monitor-canvas"></div>
+          </section>
+
+          <div class="displays-list" id="displays-list"></div>
+        </div>
+      </main>
+
+      <!-- View 4: Windows 11 Settings -->
+      <main class="view view-scroll view-settings" id="view-settings">
+        <nav class="settings-subnav" id="settings-subnav" role="tablist" aria-label="Settings Categories" data-i18n-aria-label="settings.categoriesAria">
+          <button class="settings-subtab is-active" data-settings-tab="quality" role="tab" aria-selected="true" data-i18n="settings.tab.quality">Quality &amp; Performance</button>
+          <button class="settings-subtab" data-settings-tab="playback" role="tab" aria-selected="false" data-i18n="settings.tab.playback">Playback &amp; Rules</button>
+          <button class="settings-subtab" data-settings-tab="playlists" role="tab" aria-selected="false" data-i18n="settings.tab.playlists">Playlists &amp; Hotkeys</button>
+          <button class="settings-subtab" data-settings-tab="system" role="tab" aria-selected="false" data-i18n="settings.tab.system">Library &amp; System</button>
+        </nav>
+
+        <div class="page-container settings-narrow">
+          <section class="settings-pane" data-settings-pane="quality">
+          <div class="settings-group-label" data-i18n="settings.group.graphics">Graphics</div>
+          <div class="settings-stack">
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M3 12.5L6.5 9L9.5 11.5L15 5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11.8 5.5H15V8.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.qualityPreset">Quality preset</div>
+                </div>
+              </div>
+              <div class="win-pivot" id="quality-presets">
+                <button class="win-seg" data-preset="low" data-i18n="preset.low">Low</button>
+                <button class="win-seg" data-preset="medium" data-i18n="preset.medium">Medium</button>
+                <button class="win-seg" data-preset="high" data-i18n="preset.high">High</button>
+                <button class="win-seg" data-preset="ultra" data-i18n="preset.ultra">Ultra</button>
+                <button class="win-seg" data-preset="custom" disabled data-i18n="preset.custom">Custom</button>
+              </div>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M3 13A6.5 6.5 0 1 1 15 13" stroke-linecap="round"/><path d="M9 9.5L12.5 6" stroke-linecap="round"/><circle cx="9" cy="9.5" r="1.2" fill="currentColor"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.targetFps">Target framerate</div>
+                  <div class="setting-desc" data-i18n="settings.targetFpsDesc">Lower values reduce GPU usage</div>
+                </div>
+              </div>
+              <div class="fps-control">
+                <div class="win-pivot" id="fps-presets">
+                  <button class="win-seg" data-fps="15">15</button>
+                  <button class="win-seg" data-fps="24">24</button>
+                  <button class="win-seg" data-fps="30">30</button>
+                  <button class="win-seg" data-fps="60">60</button>
+                  <button class="win-seg" data-fps="120">120</button>
+                </div>
+                <input type="number" id="set-fps" class="win-input num-input" min="1" max="240" value="30" />
+              </div>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M6.5 3.5V14.5M11.5 3.5V14.5" stroke-opacity="0.5"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.renderResolution">Render resolution</div>
+                </div>
+              </div>
+              <div class="win-pivot" id="set-render-scale">
+                <button class="win-seg" data-scale="50">50%</button>
+                <button class="win-seg" data-scale="75">75%</button>
+                <button class="win-seg" data-scale="100">100%</button>
+              </div>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <rect x="2.5" y="4" width="13" height="10" rx="1.5"/><path d="M6 7.5H12M6 10.5H10" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.gpu">Graphics adapter</div>
+                  <div class="setting-desc" data-i18n="settings.gpuDesc">Prefer integrated GPU to save battery on laptops</div>
+                </div>
+              </div>
+              <select id="set-gpu" class="win-select">
+                <option value="low" data-i18n="settings.gpuIntegrated">Integrated GPU (Recommended)</option>
+                <option value="high" data-i18n="settings.gpuDedicated">Dedicated GPU</option>
+              </select>
+            </div>
+          </div>
+          </section>
+
+          <section class="settings-pane" data-settings-pane="playback" hidden>
+          <div class="settings-group-label" data-i18n="settings.group.display">Display</div>
+          <div class="settings-stack">
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <rect x="2.2" y="3.2" width="13.6" height="9.2" rx="1.4"/><path d="M6.5 15H11.5M9 12.4V15" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.defaultDisplay">Default display</div>
+                  <div class="setting-desc" data-i18n="settings.defaultDisplayDesc">Target monitor when applying wallpapers</div>
+                </div>
+              </div>
+              <select id="set-default-monitor" class="win-select"></select>
+            </div>
+          </div>
+
+          <div class="settings-group-label" data-i18n="settings.group.pausePower">Pause &amp; Power</div>
+          <div class="settings-stack">
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M3 6.5V3H6.5M11.5 3H15V6.5M15 11.5V15H11.5M6.5 15H3V11.5" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.pauseFullscreen">Pause on fullscreen application</div>
+                  <div class="setting-desc" data-i18n="settings.pauseFullscreenDesc">Per display</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-pause-fs" /><span class="win-toggle-track"></span></label>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <rect x="3" y="3.5" width="12" height="11" rx="1.5"/><path d="M3 6.5H15"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.pauseMaximized">Pause on maximized window</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-pause-max" /><span class="win-toggle-track"></span></label>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <rect x="2.5" y="5.5" width="11.5" height="7" rx="1.3"/><path d="M15.5 7.8V10.2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.pauseBatterySaver">Pause on Battery Saver</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-pause-bat" /><span class="win-toggle-track"></span></label>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <rect x="2.5" y="5.5" width="11.5" height="7" rx="1.3"/><path d="M15.5 7.8V10.2M6.2 7.5V10.5M9.5 7.5V10.5" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.pauseBattery">Pause on battery power</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-pause-battery" /><span class="win-toggle-track"></span></label>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <rect x="3" y="4" width="12" height="10" rx="1.5"/><path d="M6.5 9H11.5M9 6.5V11.5" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.pauseFreeMemory">Free GPU memory when paused</div>
+                  <div class="setting-desc" data-i18n="settings.pauseFreeMemoryDesc">Unload scene textures and swapchain after 2s so games get full VRAM</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-pause-free-mem" /><span class="win-toggle-track"></span></label>
+            </div>
+          </div>
+
+          <div class="settings-group-label" data-i18n="settings.group.audio">Audio</div>
+          <div class="settings-stack">
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M3 7H6L10 3.8V14.2L6 11H3V7Z" stroke-linejoin="round"/><path d="M12.5 6.2C13.6 7 14.2 8 14.2 9C14.2 10 13.6 11 12.5 11.8" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.masterVolume">Master volume</div>
+                </div>
+              </div>
+              <div class="range-inline">
+                <input type="range" class="win-slider" id="set-volume" min="0" max="100" step="1" value="100" />
+                <span class="mono-val" id="set-volume-val">100%</span>
+              </div>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M3 7H6L10 3.8V14.2L6 11H3V7Z" stroke-linejoin="round"/><path d="M12.5 7L15.5 11M15.5 7L12.5 11" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.muteAll">Mute all wallpaper audio</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-muted" /><span class="win-toggle-track"></span></label>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M3 7H6L9.5 4V14L6 11H3V7Z" stroke-linejoin="round"/><path d="M12.5 5.5A4.8 4.8 0 0 1 12.5 12.5" stroke-linecap="round"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.muteOtherAudio">Mute when another app plays audio</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-mute-other-audio" /><span class="win-toggle-track"></span></label>
+            </div>
+          </div>
+          </section>
+
+          <section class="settings-pane" data-settings-pane="playlists" hidden>
+          <div class="settings-group-label" data-i18n="settings.group.autoCycle">Playlist Auto-Cycle</div>
+          <div class="settings-stack">
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <circle cx="9" cy="9" r="6.2"/><path d="M9 5.5V9.2L11.8 10.8" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.rotateAuto">Rotate wallpaper automatically</div>
+                </div>
+              </div>
+              <select id="set-playlist-interval" class="win-select">
+                <option value="0" data-i18n="settings.rotate.off">Off</option>
+                <option value="5" data-i18n="settings.rotate.5">Every 5 minutes</option>
+                <option value="15" data-i18n="settings.rotate.15">Every 15 minutes</option>
+                <option value="30" data-i18n="settings.rotate.30">Every 30 minutes</option>
+                <option value="60" data-i18n="settings.rotate.60">Every 1 hour</option>
+              </select>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M9 2.6L11 6.7L15.4 7.3L12.2 10.4L13 14.8L9 12.7L5 14.8L5.8 10.4L2.6 7.3L7 6.7L9 2.6Z" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.favoritesOnly">Favorites only when no playlist is active</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-playlist-fav" /><span class="win-toggle-track"></span></label>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M3 5.5H6L12 12.5H15M15 5.5H12L10.2 7.6M3 12.5H6L7.8 10.4" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.shuffleOrder">Shuffle order</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-playlist-shuffle" /><span class="win-toggle-track"></span></label>
+            </div>
+          </div>
+
+          <div class="settings-group-label" data-i18n="settings.group.hotkeys">Global Keyboard Shortcuts</div>
+          <div class="settings-stack">
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <rect x="2" y="4.5" width="14" height="9" rx="1.6"/><path d="M5 7.5H6.5M8.2 7.5H9.8M11.5 7.5H13M6 10.5H12" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.enableHotkeys">Enable global shortcuts</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-global-hotkeys" checked /><span class="win-toggle-track"></span></label>
+            </div>
+
+            <div class="win-setting-card hotkey-legend-card">
+              <div class="hotkey-row"><span data-i18n="settings.hotkey.pause">Pause / Resume wallpaper</span><kbd class="kbd-badge">Ctrl + Alt + P</kbd></div>
+              <div class="hotkey-row"><span data-i18n="settings.hotkey.mute">Mute / Unmute wallpaper audio</span><kbd class="kbd-badge">Ctrl + Alt + M</kbd></div>
+              <div class="hotkey-row"><span data-i18n="settings.hotkey.next">Next wallpaper in playlist</span><kbd class="kbd-badge">Ctrl + Alt + N</kbd></div>
+            </div>
+          </div>
+          </section>
+
+          <section class="settings-pane" data-settings-pane="system" hidden>
+          <div class="settings-group-label" data-i18n="settings.group.language">Language</div>
+          <div class="settings-stack">
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <circle cx="9" cy="9" r="6.2"/><path d="M2.8 9H15.2M9 2.8C7.2 4.7 6.3 6.8 6.3 9S7.2 13.3 9 15.2C10.8 13.3 11.7 11.2 11.7 9S10.8 4.7 9 2.8Z"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.language">Language</div>
+                  <div class="setting-desc" data-i18n="settings.languageDesc">Interface language</div>
+                </div>
+              </div>
+              <select id="set-language" class="win-select">
+                <option value="en" data-i18n="language.en">English</option>
+                <option value="tr" data-i18n="language.tr">Türkçe</option>
+                <option value="zh-CN" data-i18n="language.zhCn">简体中文</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="settings-group-label" data-i18n="settings.group.windowStartup">Window &amp; Startup Behavior</div>
+          <div class="settings-stack">
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <rect x="2.5" y="3" width="13" height="12" rx="1.6"/><path d="M2.5 11.5H15.5"/><circle cx="12.5" cy="13.3" r="0.8" fill="currentColor"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.minimizeTray">Minimize to system tray on close</div>
+                  <div class="setting-desc" data-i18n="settings.minimizeTrayDesc">Keep your wallpaper running in the background</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-close-tray" /><span class="win-toggle-track"></span></label>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M9 2.5V8.5M5.3 4.6A6 6 0 1 0 12.7 4.6" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.startWindows">Start with Windows</div>
+                  <div class="setting-desc" data-i18n="settings.startWindowsDesc">Start minimized to tray at sign-in</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-start-windows" /><span class="win-toggle-track"></span></label>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <rect x="2.2" y="3" width="13.6" height="9.4" rx="1.5"/>
+                  <path d="M5 10.6l2.6-2.7 2.2 2.1 1.7-1.6 1.8 2.2M6.5 15h5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.syncWindowsWallpaper">Match Windows desktop wallpaper</div>
+                  <div class="setting-desc" data-i18n="settings.syncWindowsWallpaperDesc">Set the static Windows wallpaper to a still of your live wallpaper (restored when turned off)</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-sync-win-wallpaper" /><span class="win-toggle-track"></span></label>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <rect x="3.5" y="8" width="11" height="7.5" rx="1.6"/>
+                  <path d="M6 8V5.8a3 3 0 0 1 6 0V8" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.syncWindowsLockscreen">Match Windows lock screen</div>
+                  <div class="setting-desc" data-i18n="settings.syncWindowsLockscreenDesc">Set the Windows lock screen image to a still of your live wallpaper (restored when turned off)</div>
+                </div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="set-sync-win-lockscreen" /><span class="win-toggle-track"></span></label>
+            </div>
+          </div>
+
+          <div class="settings-group-label" data-i18n="settings.group.updates">Updates &amp; Diagnostics</div>
+          <div class="settings-stack">
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M9 3V11M6 8L9 11L12 8M3.5 14.5H14.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.checkUpdates">Check for updates automatically</div>
+                  <div class="setting-desc" id="update-status-desc">weewlywall</div>
+                </div>
+              </div>
+              <div class="header-actions">
+                <button class="win-btn btn-sm" id="btn-check-updates" data-i18n="settings.checkNow">Check Now</button>
+                <label class="win-toggle"><input type="checkbox" id="set-check-updates" checked /><span class="win-toggle-track"></span></label>
+              </div>
+            </div>
+
+            <div class="win-setting-card">
+              <div class="setting-lead">
+                <svg class="setting-ico" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35">
+                  <path d="M4 3H11L14 6V15H4V3Z" stroke-linejoin="round"/><path d="M6.5 9H11.5M6.5 12H10" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="setting-title" data-i18n="settings.diagnosticLogs">Diagnostic logs</div>
+                </div>
+              </div>
+              <button class="win-btn" id="btn-open-logs" data-i18n="settings.openLogs">Open Logs Folder</button>
+            </div>
+          </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Subtle Native Status Strip -->
+      <footer class="statusbar">
+        <span id="footer-summary" data-i18n="status.loadingLibrary">Loading library…</span>
+        <div class="statusbar-right">
+          <span class="toast" id="toast" hidden></span>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- First-Run Setup Dialog (Native Windows 11 Style) -->
+  <div class="modal-backdrop" id="onboarding-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ob-title">
+    <div class="ob-dialog">
+      <div class="ob-progress-track" aria-hidden="true">
+        <div class="ob-progress-fill" id="ob-progress-fill"></div>
+      </div>
+
+      <div class="ob-head">
+        <div class="ob-brand">
+          <img class="ob-logo" src="https://weewlywallui.localhost/logo.png" alt="weewlywall" />
+          <div>
+            <h2 class="ob-title" id="ob-title" data-i18n="ob.title">Initial Setup</h2>
+            <div class="ob-sub" id="ob-sub" data-i18n="ob.subtitle">Configure performance and startup defaults</div>
+          </div>
+        </div>
+        <div class="ob-stepper" id="ob-stepper">
+          <span class="ob-step-pill is-active" data-ob-dot="1"><span class="ob-step-num">1</span><span data-i18n="ob.step.quality">Quality</span></span>
+          <span class="ob-step-pill" data-ob-dot="2"><span class="ob-step-num">2</span><span data-i18n="ob.step.power">Power</span></span>
+          <span class="ob-step-pill" data-ob-dot="3"><span class="ob-step-num">3</span><span data-i18n="ob.step.library">Library</span></span>
+        </div>
+      </div>
+
+      <div class="ob-body">
+        <!-- Step 1: Quality Preset & FPS -->
+        <section class="ob-pane" id="ob-step-1">
+          <div class="ob-section-label" data-i18n="ob.graphicsPreset">Graphics preset</div>
+          <div class="ob-preset-grid" id="ob-preset-grid" role="radiogroup" aria-label="Graphics preset" data-i18n-aria-label="ob.graphicsPreset">
+            <button type="button" class="ob-preset-card" data-ob-preset="low">
+              <span class="ob-radio" aria-hidden="true"></span>
+              <span class="ob-preset-text">
+                <span class="ob-preset-top">
+                  <strong data-i18n="preset.low">Low</strong>
+                  <span class="ob-preset-fps">15 FPS</span>
+                </span>
+                <span class="ob-preset-desc" data-i18n="ob.preset.lowDesc">75% resolution · 50% particles · Bloom and 3D shadows off</span>
+              </span>
+            </button>
+            <button type="button" class="ob-preset-card" data-ob-preset="medium">
+              <span class="ob-radio" aria-hidden="true"></span>
+              <span class="ob-preset-text">
+                <span class="ob-preset-top">
+                  <strong data-i18n="preset.medium">Medium</strong>
+                  <span class="ob-preset-fps">24 FPS</span>
+                </span>
+                <span class="ob-preset-desc" data-i18n="ob.preset.mediumDesc">75% resolution · 75% particles · Bloom and medium shadows</span>
+              </span>
+            </button>
+            <button type="button" class="ob-preset-card is-selected" data-ob-preset="high">
+              <span class="ob-radio" aria-hidden="true"></span>
+              <span class="ob-preset-text">
+                <span class="ob-preset-top">
+                  <strong data-i18n="ob.preset.highDefault">High (Default)</strong>
+                  <span class="ob-preset-fps">30 FPS</span>
+                </span>
+                <span class="ob-preset-desc" data-i18n="ob.preset.highDesc">Native resolution · 100% particles · Bloom, shadows, reflections &amp; SSAO</span>
+              </span>
+            </button>
+            <button type="button" class="ob-preset-card" data-ob-preset="ultra">
+              <span class="ob-radio" aria-hidden="true"></span>
+              <span class="ob-preset-text">
+                <span class="ob-preset-top">
+                  <strong data-i18n="preset.ultra">Ultra</strong>
+                  <span class="ob-preset-fps">60 FPS</span>
+                </span>
+                <span class="ob-preset-desc" data-i18n="ob.preset.ultraDesc">Native resolution at 60 FPS · All 3D and post-processing effects enabled</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="ob-fps-row">
+            <div>
+              <div class="setting-title" data-i18n="ob.fpsLimit">Frame rate limit</div>
+            </div>
+            <div class="win-pivot" id="ob-fps-pivot">
+              <button type="button" class="win-seg" data-ob-fps="15">15</button>
+              <button type="button" class="win-seg" data-ob-fps="24">24</button>
+              <button type="button" class="win-seg is-active" data-ob-fps="30">30</button>
+              <button type="button" class="win-seg" data-ob-fps="60">60</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: Smart Pause & Startup -->
+        <section class="ob-pane" id="ob-step-2" hidden>
+          <div class="ob-section-label" data-i18n="ob.group.pauseStartup">Pause rules &amp; startup</div>
+          <div class="settings-stack">
+            <div class="win-setting-card">
+              <div>
+                <div class="setting-title" data-i18n="ob.pauseFullscreen">Pause on fullscreen apps</div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="ob-pause-fs" checked /><span class="win-toggle-track"></span></label>
+            </div>
+            <div class="win-setting-card">
+              <div>
+                <div class="setting-title" data-i18n="ob.pauseMaximized">Pause when a window is maximized</div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="ob-pause-max" checked /><span class="win-toggle-track"></span></label>
+            </div>
+            <div class="win-setting-card">
+              <div>
+                <div class="setting-title" data-i18n="ob.pauseBatterySaver">Pause on Battery Saver</div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="ob-pause-bat" checked /><span class="win-toggle-track"></span></label>
+            </div>
+            <div class="win-setting-card">
+              <div>
+                <div class="setting-title" data-i18n="ob.closeToTray">Close to system tray</div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="ob-close-tray" checked /><span class="win-toggle-track"></span></label>
+            </div>
+            <div class="win-setting-card">
+              <div>
+                <div class="setting-title" data-i18n="ob.startWindows">Start with Windows</div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="ob-start-windows" /><span class="win-toggle-track"></span></label>
+            </div>
+            <div class="win-setting-card">
+              <div>
+                <div class="setting-title" data-i18n="ob.syncWindowsWallpaper">Match Windows desktop wallpaper</div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="ob-sync-win-wallpaper" checked /><span class="win-toggle-track"></span></label>
+            </div>
+            <div class="win-setting-card">
+              <div>
+                <div class="setting-title" data-i18n="ob.syncWindowsLockscreen">Match Windows lock screen</div>
+              </div>
+              <label class="win-toggle"><input type="checkbox" id="ob-sync-win-lockscreen" /><span class="win-toggle-track"></span></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3: Library & Sources Summary -->
+        <section class="ob-pane" id="ob-step-3" hidden>
+          <div class="ob-section-label" data-i18n="ob.group.librarySummary">Library summary</div>
+          <div class="ob-summary-card">
+            <div class="ob-summary-row">
+              <span data-i18n="ob.installedWallpapers">Installed wallpapers</span>
+              <strong id="ob-lib-count" data-i18n="ob.libCountPlaceholder">0 wallpapers</strong>
+            </div>
+            <div class="ob-summary-row">
+              <span data-i18n="ob.steamWe">Steam Wallpaper Engine</span>
+              <strong id="ob-we-status" data-i18n="ob.checking">Checking…</strong>
+            </div>
+            <div class="ob-summary-row">
+              <span data-i18n="ob.selectedProfile">Selected profile</span>
+              <strong id="ob-profile-summary" data-i18n="ob.profilePlaceholder">High · 30 FPS</strong>
+            </div>
+          </div>
+
+          <div class="ob-info-note" id="ob-sources-note" data-i18n-html="ob.sourcesNote">
+            You can browse and download free 4K live wallpapers in <strong>Get Now</strong>, or drag local files (MP4, Web, Live2D, Scene) onto the window.
+          </div>
+        </section>
+      </div>
+
+      <div class="ob-foot">
+        <button type="button" class="link-btn" id="ob-btn-skip" data-i18n="ob.skip">Skip</button>
+        <div class="upd-foot-actions">
+          <button type="button" class="win-btn" id="ob-btn-back" hidden data-i18n="ob.back">Back</button>
+          <button type="button" class="win-btn" id="ob-btn-discover" hidden data-i18n="ob.openDiscover">Open Get Now</button>
+          <button type="button" class="win-btn-accent" id="ob-btn-next" data-i18n="ob.next">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Native Windows 11 Update Modal Dialog (Version Diff, Release Notes, Live Download Progress Bar) -->
+  <div class="modal-backdrop" id="update-modal" hidden role="dialog" aria-modal="true" aria-labelledby="upd-modal-title">
+    <div class="upd-dialog">
+      <div class="upd-dialog-head">
+        <div class="upd-dialog-brand">
+          <img class="upd-dialog-logo" src="https://weewlywallui.localhost/logo.png" alt="weewlywall" />
+          <div>
+            <h2 class="upd-dialog-title" id="upd-modal-title" data-i18n="update.title">Update available</h2>
+            <div class="upd-version-row">
+              <span class="upd-ver-pill" id="upd-cur-ver">v1.0.2</span>
+              <span class="upd-ver-arrow">&rarr;</span>
+              <span class="upd-ver-pill is-new" id="upd-new-ver">v1.0.3</span>
+              <span class="upd-size-pill" id="upd-size-pill" hidden>5.8 MB</span>
+            </div>
+          </div>
+        </div>
+        <button class="upd-close-btn" id="btn-upd-close" title="Close" data-i18n-title="common.close">&times;</button>
+      </div>
+
+      <div class="upd-dialog-body">
+        <div class="upd-notes-label" data-i18n="update.notesLabel">What&rsquo;s new in this release</div>
+        <div class="upd-notes-box" id="upd-notes-box"></div>
+
+        <div class="upd-progress-card" id="upd-progress-card" hidden>
+          <div class="upd-progress-top">
+            <span class="upd-progress-stage" id="upd-progress-stage" data-i18n="update.stage.connecting">Connecting to GitHub…</span>
+            <span class="upd-progress-pct" id="upd-progress-pct">0%</span>
+          </div>
+          <div class="upd-progress-track">
+            <div class="upd-progress-fill" id="upd-progress-fill"></div>
+          </div>
+          <div class="upd-progress-meta">
+            <span id="upd-progress-bytes" data-i18n="update.preparing">Preparing download…</span>
+            <span id="upd-progress-hint" data-i18n="update.msiInstaller">MSI installer</span>
+          </div>
+        </div>
+
+        <div class="upd-error-box" id="upd-error-box" hidden></div>
+      </div>
+
+      <div class="upd-dialog-foot">
+        <button class="link-btn" id="btn-update-notes" data-i18n="update.viewOnGithub">View on GitHub</button>
+        <div class="upd-foot-actions">
+          <button class="win-btn" id="btn-update-dismiss" data-i18n="update.later">Later</button>
+          <button class="win-btn-accent" id="btn-update-install" data-i18n="update.downloadInstall">Download &amp; Install</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Native Windows 11 Flyout Context Menu for Wallpaper Cards -->
+  <div class="ctx-menu" id="ctx-menu" hidden role="menu">
+    <button class="ctx-item" data-action="apply" role="menuitem" data-i18n="inspector.applyWallpaper">Apply Wallpaper</button>
+    <button class="ctx-item" data-action="favorite" id="ctx-fav-label" role="menuitem" data-i18n="ctx.addFavorite">Add to Favorites</button>
+    <div class="ctx-playlists" id="ctx-playlists-wrap" hidden></div>
+    <button class="ctx-item" data-action="openFolder" role="menuitem" data-i18n="inspector.openFolderTitle">Open in File Explorer</button>
+
+    <div class="ctx-sep"></div>
+    <button class="ctx-item" data-action="resetProps" role="menuitem" data-i18n="ctx.resetProperties">Reset</button>
+    <button class="ctx-item is-danger" data-action="removeImported" id="ctx-remove-btn" role="menuitem" hidden data-i18n="ctx.removeFromLibrary">Remove from Library</button>
+    <button class="ctx-item is-danger" data-action="hideFromLibrary" id="ctx-hide-btn" role="menuitem" hidden data-i18n="ctx.hideFromLibrary">Hide from Library</button>
+    <button class="ctx-item is-danger" data-action="deleteFromDisk" id="ctx-delete-btn" role="menuitem" hidden data-i18n="ctx.deleteFromDisk">Delete</button>
+  </div>
+
+  <!-- Native Drag & Drop Import Overlay -->
+  <div class="drop-overlay" id="drop-overlay" hidden>
+    <div class="drop-overlay-card">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M12 16V4M7 9L12 4L17 9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 16V18.5A1.5 1.5 0 0 0 5.5 20H18.5A1.5 1.5 0 0 0 20 18.5V16" stroke-linecap="round"/>
+      </svg>
+      <div class="drop-overlay-title" data-i18n="drop.title">Drop files or folders to import</div>
+      <div class="drop-overlay-sub" data-i18n="drop.subtitle">Supports MP4, MKV, WebM, GIF, PNG, JPG, HTML, EXE, and wallpaper project folders</div>
+    </div>
+  </div>
+
+  <script src="https://weewlywallui.localhost/app.js"></script>
+</body>
+</html>
