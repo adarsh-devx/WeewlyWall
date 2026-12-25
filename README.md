@@ -153,10 +153,11 @@ Settings are saved automatically whenever you change an option:
 
 ---
 
-## License & Third-Party Notices
+## License, Trademark & Third-Party Notices
 
-- **weewlywall** is free and open-source software licensed under the **GNU General Public License, Version 3 (`GPL-3.0-only`)**. See [LICENSE](LICENSE) for full details.
-- See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) for attribution and license information covering `libmpv-2.dll` (LGPL-2.1-or-later), Microsoft Edge WebView2, Rust crate dependencies, and trademarks.
+- **Source code:** **weewlywall** is free and open-source software licensed under the **GNU General Public License, Version 3 (`GPL-3.0-only`)**. See [LICENSE](LICENSE) for full details.
+- **Trademark & Brand Policy:** The **weewlywall™** name, logo (`logo.png`, `tray.png`), and app icon (`weewly.ico`) are **not** covered by the GPL-3.0 license grant. If you fork, modify, or redistribute this software, you must remove or replace the **weewlywall** name, logos, and icons with your own unless you have written permission from the maintainer (`adarsh-devx`).
+- **Third-party notices:** See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) for attribution and license information covering `libmpv-2.dll` (LGPL-2.1-or-later), Microsoft Edge WebView2, Rust crate dependencies, and trademarks.
 
 <div align="center">
   <sub>Built for smooth, quiet, distraction-free Windows desktops.</sub>

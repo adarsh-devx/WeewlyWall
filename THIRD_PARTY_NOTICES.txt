@@ -100,9 +100,23 @@ Rust Compiler & Cargo
                (`stable-x86_64-pc-windows-msvc`).
 
 --------------------------------------------------------------------------------
-5. EXTERNAL WALLPAPER SOURCES & TRADEMARKS
+5. BRAND, TRADEMARK POLICY & EXTERNAL WALLPAPER SOURCES
 --------------------------------------------------------------------------------
 
+weewlywall™ Brand & Trademark Policy
+  The "weewlywall" name, brand marks, logos (`crates/ui/assets/logo.png`,
+  `crates/ui/assets/tray.png`), and application icon
+  (`crates/ui/assets/weewly.ico`) are owned by the project maintainer
+  (`adarsh-devx`).
+
+  While the source code of weewlywall is licensed under GPL-3.0-only, the
+  weewlywall name and visual brand assets are NOT licensed for reuse in forks,
+  modified builds, or third-party redistributions without prior written
+  permission. Anyone distributing a modified or forked version must rebrand
+  it with a distinct name, logo, and icon so users are not confused about
+  its origin or official status.
+
+External Trademarks & Content
 - Steam and Wallpaper Engine are trademarks of their respective owners
   (Valve Corporation / Wallpaper Engine Team). weewlywall is an independent,
   unofficial project and is not affiliated with, endorsed by, or sponsored by
