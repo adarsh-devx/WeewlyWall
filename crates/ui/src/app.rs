@@ -988,11 +988,20 @@ impl UiApp {
         }
 
         // Strict teardown order: cancel external subprocesses -> destroy WebView2 UI ->
-        // unregister hotkeys -> remove tray -> stop workers -> release single-instance mutex.
+        // unregister hotkeys -> remove tray -> stop workers -> restore static wallpaper ->
+        // release single-instance mutex.
         self.session = None;
         self.hotkeys = None;
         self.tray = None;
         self.supervisor.stop();
+        if self.pending_update_msi.is_none()
+            && (self.settings.sync_windows_wallpaper || self.settings.sync_windows_lockscreen)
+        {
+            self.supervisor.restore_static_on_exit(
+                self.settings.sync_windows_wallpaper,
+                self.settings.sync_windows_lockscreen,
+            );
+        }
         self.single_instance = None;
 
         // If shutting down for an auto-update, spawn the detached MSI upgrade helper AFTER all

@@ -386,6 +386,12 @@ impl WallpaperSupervisor {
         self.static_syncer.schedule_restore_lockscreen();
     }
 
+    /// Synchronously restores the original Windows desktop wallpaper / lock screen on exit.
+    pub fn restore_static_on_exit(&mut self, restore_desktop: bool, restore_lockscreen: bool) {
+        self.static_syncer
+            .restore_on_exit(restore_desktop, restore_lockscreen);
+    }
+
     /// Launches a wallpaper across all displays (`"default"`).
     pub fn apply(
         &mut self,

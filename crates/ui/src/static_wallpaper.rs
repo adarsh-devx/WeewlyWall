@@ -20,7 +20,7 @@ use std::fs;
 use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, mpsc};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -168,9 +168,11 @@ enum SyncJob {
 /// Serializes all COM (`IDesktopWallpaper`), WinRT (`LockScreen`), backup JSON, and off-screen
 /// capture work onto a dedicated STA worker thread so `weewlywall-ui` never blocks or races.
 pub struct StaticWallpaperSyncer {
-    tx: mpsc::Sender<SyncJob>,
+    tx: Option<mpsc::Sender<SyncJob>>,
     next_gen: Arc<AtomicU64>,
     latest_by_monitor: Arc<Mutex<BTreeMap<String, u64>>>,
+    shutting_down: Arc<AtomicBool>,
+    worker_handle: Option<thread::JoinHandle<()>>,
 }
 
 impl StaticWallpaperSyncer {
@@ -180,16 +182,21 @@ impl StaticWallpaperSyncer {
         let (tx, rx) = mpsc::channel::<SyncJob>();
         let next_gen = Arc::new(AtomicU64::new(1));
         let latest_by_monitor = Arc::new(Mutex::new(BTreeMap::<String, u64>::new()));
+        let shutting_down = Arc::new(AtomicBool::new(false));
         let latest_clone = Arc::clone(&latest_by_monitor);
+        let shutdown_clone = Arc::clone(&shutting_down);
 
-        let _ = thread::Builder::new()
+        let worker_handle = thread::Builder::new()
             .name("weewlywall-static-wallpaper".to_string())
-            .spawn(move || worker_loop(rx, latest_clone));
+            .spawn(move || worker_loop(rx, latest_clone, shutdown_clone))
+            .ok();
 
         Self {
-            tx,
+            tx: Some(tx),
             next_gen,
             latest_by_monitor,
+            shutting_down,
+            worker_handle,
         }
     }
 
@@ -222,24 +229,48 @@ impl StaticWallpaperSyncer {
             }
             map.insert(key.clone(), gen_id);
         }
-        let _ = self.tx.send(SyncJob::Apply {
-            generation: gen_id,
-            monitor_key: key,
-            wallpaper_path,
-            worker_exe,
-            snapshot,
-            update_lockscreen: wants_lockscreen,
-        });
+        if let Some(ref tx) = self.tx {
+            let _ = tx.send(SyncJob::Apply {
+                generation: gen_id,
+                monitor_key: key,
+                wallpaper_path,
+                worker_exe,
+                snapshot,
+                update_lockscreen: wants_lockscreen,
+            });
+        }
     }
 
     /// Restores the user's backed-up original Windows desktop wallpaper asynchronously.
     pub fn schedule_restore_desktop(&self) {
-        let _ = self.tx.send(SyncJob::RestoreDesktop);
+        if let Some(ref tx) = self.tx {
+            let _ = tx.send(SyncJob::RestoreDesktop);
+        }
     }
 
     /// Restores the user's backed-up original Windows lock screen image asynchronously.
     pub fn schedule_restore_lockscreen(&self) {
-        let _ = self.tx.send(SyncJob::RestoreLockscreen);
+        if let Some(ref tx) = self.tx {
+            let _ = tx.send(SyncJob::RestoreLockscreen);
+        }
+    }
+
+    /// Cancels any pending apply jobs, restores the original Windows wallpaper/lock screen,
+    /// and waits for the background worker thread to finish before exiting.
+    pub fn restore_on_exit(&mut self, restore_desktop: bool, restore_lockscreen: bool) {
+        self.shutting_down.store(true, Ordering::Release);
+        if let Some(tx) = self.tx.take() {
+            if restore_desktop {
+                let _ = tx.send(SyncJob::RestoreDesktop);
+            }
+            if restore_lockscreen {
+                let _ = tx.send(SyncJob::RestoreLockscreen);
+            }
+            drop(tx);
+        }
+        if let Some(handle) = self.worker_handle.take() {
+            let _ = handle.join();
+        }
     }
 }
 
@@ -305,7 +336,11 @@ impl Drop for CoTaskMemStr {
     }
 }
 
-fn worker_loop(rx: mpsc::Receiver<SyncJob>, latest_by_monitor: Arc<Mutex<BTreeMap<String, u64>>>) {
+fn worker_loop(
+    rx: mpsc::Receiver<SyncJob>,
+    latest_by_monitor: Arc<Mutex<BTreeMap<String, u64>>>,
+    shutting_down: Arc<AtomicBool>,
+) {
     let _com = ComGuard::init_sta();
     let backup_path = StaticWallpaperBackup::default_path();
     let sync_dir = static_sync_dir();
@@ -320,6 +355,9 @@ fn worker_loop(rx: mpsc::Receiver<SyncJob>, latest_by_monitor: Arc<Mutex<BTreeMa
                 snapshot,
                 update_lockscreen,
             } => {
+                if shutting_down.load(Ordering::Acquire) {
+                    continue;
+                }
                 let is_latest = latest_by_monitor
                     .lock()
                     .ok()
