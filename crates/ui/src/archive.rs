@@ -1,4 +1,4 @@
-﻿//! Safe, pure-Rust `.zip` and `.7z` wallpaper archive importer.
+//! Safe, pure-Rust `.zip` and `.7z` wallpaper archive importer.
 //!
 //! Extracts user-selected or drag-and-dropped `.zip` / `.7z` archives (such as
 //! Live2D `.model3.json` packs, Scene folders, Web wallpapers, or video bundles)
@@ -545,8 +545,12 @@ mod tests {
         assert_eq!(extracted.title, "Hiyori");
         assert!(extracted.wallpaper_dir.join("project.json").is_file());
 
-        let proj = weewlywall_scene::WallpaperProject::load_from_dir(&extracted.wallpaper_dir).unwrap();
-        assert_eq!(proj.wallpaper_type(), weewlywall_scene::WallpaperType::Live2D);
+        let proj =
+            weewlywall_scene::WallpaperProject::load_from_dir(&extracted.wallpaper_dir).unwrap();
+        assert_eq!(
+            proj.wallpaper_type(),
+            weewlywall_scene::WallpaperType::Live2D
+        );
         assert_eq!(proj.file, "Hiyori/runtime/Hiyori.model3.json");
 
         let _ = fs::remove_dir_all(&tmp);

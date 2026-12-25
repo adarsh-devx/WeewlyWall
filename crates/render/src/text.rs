@@ -1,4 +1,4 @@
-﻿//! Clean-room Wallpaper Engine `Text` layer rasterizer and GPU quad renderer.
+//! Clean-room Wallpaper Engine `Text` layer rasterizer and GPU quad renderer.
 //!
 //! Rasterizes UTF-8 text using pure-Rust `fontdue` into a pre-allocated `Rgba8Unorm` GPU
 //! texture and only re-rasterizes/uploads when the evaluated text string actually changes
@@ -14,8 +14,8 @@ use fontdue::layout::{
     CoordinateSystem, HorizontalAlign, Layout, LayoutSettings, TextStyle, VerticalAlign, WrapStyle,
 };
 use fontdue::{Font, FontSettings};
-use weewlywall_scene::{SceneObject, parse_vec2_str};
 use serde_json::Value;
+use weewlywall_scene::{SceneObject, parse_vec2_str};
 use wgpu::util::DeviceExt;
 
 use crate::assets::SceneAssetSource;

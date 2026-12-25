@@ -1,4 +1,4 @@
-﻿//! Custom `https://weewlywallui.localhost/` protocol serving embedded UI assets and
+//! Custom `https://weewlywallui.localhost/` protocol serving embedded UI assets and
 //! allow-listed local wallpaper preview images (`preview.gif`, `preview.jpg`, `preview.png`).
 
 use std::borrow::Cow;
@@ -535,9 +535,10 @@ fn extract_video_frame_worker(path: &Path) -> Option<RgbImage> {
 
     let _guard = WORKER_THUMB_LOCK.lock().ok()?;
     let seq = SEQ.fetch_add(1, Ordering::Relaxed);
-    let tmp = TempFileGuard(
-        std::env::temp_dir().join(format!("weewlywall_ui_vthumb_{}_{seq}.jpg", std::process::id())),
-    );
+    let tmp = TempFileGuard(std::env::temp_dir().join(format!(
+        "weewlywall_ui_vthumb_{}_{seq}.jpg",
+        std::process::id()
+    )));
 
     let mut child = Command::new(&worker)
         .arg("video-thumb")

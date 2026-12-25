@@ -1,4 +1,4 @@
-﻿//! Windows auto-start manager using the standard per-user
+//! Windows auto-start manager using the standard per-user
 //! `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` registry key.
 //!
 //! Never modifies the Windows Registry unless the user explicitly toggles
@@ -263,7 +263,8 @@ mod tests {
 
     #[test]
     fn formats_quoted_minimized_autostart_command() {
-        let cmd = format_autostart_command(Path::new(r"C:\Program Files\weewlywall\weewlywall.exe"));
+        let cmd =
+            format_autostart_command(Path::new(r"C:\Program Files\weewlywall\weewlywall.exe"));
         assert_eq!(
             cmd,
             r#""C:\Program Files\weewlywall\weewlywall.exe" --minimized"#

@@ -1,4 +1,4 @@
-﻿//! Clean-room Steam `libraryfolders.vdf` parser and Wallpaper Engine (`431960`)
+//! Clean-room Steam `libraryfolders.vdf` parser and Wallpaper Engine (`431960`)
 //! runtime directory resolution (never bundles WE assets).
 
 use std::path::{Path, PathBuf};
@@ -372,7 +372,9 @@ fn existing_assets_override(explicit_override: Option<&Path>) -> Option<PathBuf>
         return Some(dir.to_path_buf());
     }
     #[cfg(not(target_os = "linux"))]
-    let env_dir = std::env::var("WEEWLYWALL_WE_ASSETS").ok().map(PathBuf::from);
+    let env_dir = std::env::var("WEEWLYWALL_WE_ASSETS")
+        .ok()
+        .map(PathBuf::from);
     #[cfg(target_os = "linux")]
     let env_dir = std::env::var_os("WEEWLYWALL_WE_ASSETS").map(PathBuf::from);
     env_dir.filter(|p| p.is_dir())

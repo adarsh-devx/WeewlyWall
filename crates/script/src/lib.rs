@@ -12,9 +12,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
-use weewlywall_audio::{AudioSpectrumSnapshot, MediaMetadataSnapshot};
 use rquickjs::{Context, Function, Object, Runtime, Value as JsValue};
 use serde_json::Value as JsonValue;
+use weewlywall_audio::{AudioSpectrumSnapshot, MediaMetadataSnapshot};
 
 use crate::preamble::{PREAMBLE_JS, wrap_scenescript_factory};
 

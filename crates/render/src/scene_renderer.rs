@@ -16,6 +16,7 @@ use std::mem::size_of;
 use std::path::Path;
 use std::sync::Arc;
 
+use serde_json::Value;
 use weewlywall_audio::{
     AudioSpectrumSnapshot, MediaMetadataSnapshot, SoundLayerSpec, SoundPlaybackMode,
 };
@@ -24,8 +25,9 @@ use weewlywall_scene::{
     CameraPathsFile, DynamicValue, EffectDefinition, MaterialDefinition, MaterialPass,
     ModelDefinition, SceneDocument, SceneObject, SceneObjectKind, parse_vec2_str, parse_vec3_str,
 };
-use weewlywall_script::{SceneScriptEngine, ScriptHandle, ScriptLayerInfo, ScriptLayerOp, ScriptValue};
-use serde_json::Value;
+use weewlywall_script::{
+    SceneScriptEngine, ScriptHandle, ScriptLayerInfo, ScriptLayerOp, ScriptValue,
+};
 
 use crate::assets::SceneAssetSource;
 use crate::context::GpuContext;

@@ -115,10 +115,10 @@ fn main() -> ExitCode {
             "{cmd} is unsupported on this platform; only headless commands are available"
         )),
         #[cfg(target_os = "linux")]
-        "probe-desktop" | "test-gdi-embed" | "bench-wgpu-24h2" | "bench-video"
-        | "run-web" | "test-web-shim" | "probe-audio" | "run-app" | "run-wallpaper" => Err(
-            format!("{cmd} is unsupported on this platform; only headless commands are available"),
-        ),
+        "probe-desktop" | "test-gdi-embed" | "bench-wgpu-24h2" | "bench-video" | "run-web"
+        | "test-web-shim" | "probe-audio" | "run-app" | "run-wallpaper" => Err(format!(
+            "{cmd} is unsupported on this platform; only headless commands are available"
+        )),
         "help" | "--help" | "-h" => {
             print_help();
             Ok(())
@@ -706,9 +706,10 @@ fn cmd_run_color(args: &[String]) -> Result<(), String> {
 /// `Keep Running` rule.
 #[cfg(any(windows, target_os = "linux"))]
 pub(crate) fn start_other_audio_monitor() -> weewlywall_audio::OtherAudioMonitor {
-    let settings =
-        weewlywall_scene::AppSettings::load_or_default(&weewlywall_scene::AppSettings::default_path())
-            .unwrap_or_default();
+    let settings = weewlywall_scene::AppSettings::load_or_default(
+        &weewlywall_scene::AppSettings::default_path(),
+    )
+    .unwrap_or_default();
     let exempt = settings
         .app_rules
         .into_iter()
@@ -867,9 +868,10 @@ fn cmd_run_video(args: &[String]) -> Result<(), String> {
             ));
         }
     };
-    let saved_settings =
-        weewlywall_scene::AppSettings::load_or_default(&weewlywall_scene::AppSettings::default_path())
-            .unwrap_or_default();
+    let saved_settings = weewlywall_scene::AppSettings::load_or_default(
+        &weewlywall_scene::AppSettings::default_path(),
+    )
+    .unwrap_or_default();
     let display_ov = saved_settings.display_override_for_path(Path::new(input));
     // Only WebView2 takes a CSS filter. libmpv gets the same settings as its own properties.
     #[cfg(windows)]
@@ -1171,8 +1173,8 @@ fn run_media_with_builtin_webview(
             volume: vol_norm,
             css_filter: css_filter.clone(),
         };
-        let view =
-            weewlywall_web::MediaWallpaperView::build_for_window(win, cfg).map_err(|e| e.to_string())?;
+        let view = weewlywall_web::MediaWallpaperView::build_for_window(win, cfg)
+            .map_err(|e| e.to_string())?;
         views.insert(win.monitor().device_name.clone(), view);
     }
 
@@ -1191,7 +1193,11 @@ fn run_media_with_builtin_webview(
         let wait_start = Instant::now();
         while !stop.load(Ordering::Acquire) && wait_start.elapsed() < Duration::from_millis(2000) {
             let _ = host.poll_events(false);
-            if !views.is_empty() && views.values().all(weewlywall_web::MediaWallpaperView::is_ready) {
+            if !views.is_empty()
+                && views
+                    .values()
+                    .all(weewlywall_web::MediaWallpaperView::is_ready)
+            {
                 break;
             }
             host.wait_for_events(15);
@@ -1201,8 +1207,9 @@ fn run_media_with_builtin_webview(
     }
     weewlywall_desktop_host::lower_process_priority_below_normal();
 
-    let mut other_audio_mon = (watch_other_audio && !weewlywall_web::is_image_media_path(media_path))
-        .then(start_other_audio_monitor);
+    let mut other_audio_mon = (watch_other_audio
+        && !weewlywall_web::is_image_media_path(media_path))
+    .then(start_other_audio_monitor);
     let start = Instant::now();
     let pause_poll_interval = Duration::from_millis(500);
     let mut last_pause_check = Instant::now();
@@ -1241,7 +1248,8 @@ fn run_media_with_builtin_webview(
                         volume: vol_norm,
                         css_filter: css_filter.clone(),
                     };
-                    if let Ok(view) = weewlywall_web::MediaWallpaperView::build_for_window(win, cfg) {
+                    if let Ok(view) = weewlywall_web::MediaWallpaperView::build_for_window(win, cfg)
+                    {
                         views.insert(dev.clone(), view);
                     }
                 }
@@ -1509,10 +1517,9 @@ fn print_help() {
 
 #[cfg(any(windows, target_os = "linux"))]
 fn cmd_video_thumb(args: &[String]) -> Result<(), String> {
-    let input = args
-        .first()
-        .map(PathBuf::from)
-        .ok_or_else(|| "usage: weewlywall-tools video-thumb <video-path> <output-jpg>".to_string())?;
+    let input = args.first().map(PathBuf::from).ok_or_else(|| {
+        "usage: weewlywall-tools video-thumb <video-path> <output-jpg>".to_string()
+    })?;
     let output = args.get(1).map(PathBuf::from).ok_or_else(|| {
         "usage: weewlywall-tools video-thumb <video-path> <output-jpg> [--max-width N]".to_string()
     })?;
@@ -1599,7 +1606,8 @@ fn cmd_video_thumb(args: &[String]) -> Result<(), String> {
     while Instant::now() < deadline {
         for ev in handle.drain_events_detailed() {
             match ev {
-                weewlywall_video::MpvEventKind::EndFile { .. } | weewlywall_video::MpvEventKind::Shutdown => {
+                weewlywall_video::MpvEventKind::EndFile { .. }
+                | weewlywall_video::MpvEventKind::Shutdown => {
                     finished = true;
                 }
                 _ => {}

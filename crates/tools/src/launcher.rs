@@ -28,8 +28,7 @@ use weewlywall_scene::{WallpaperProject, WallpaperType};
 use crate::parse_str_flag;
 #[cfg(windows)]
 use crate::{
-    cmd_run_video, has_flag, install_ctrlc_flag, live2d, parse_opt_u64_flag, scene_runner,
-    web_host,
+    cmd_run_video, has_flag, install_ctrlc_flag, live2d, parse_opt_u64_flag, scene_runner, web_host,
 };
 
 /// `weewlywall-tools list-library [--extra-dir <path>] [--type scene|video|web|application]`

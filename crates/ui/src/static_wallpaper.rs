@@ -1,4 +1,4 @@
-﻿//! Synchronizes the static Windows desktop wallpaper and lock screen image to a still
+//! Synchronizes the static Windows desktop wallpaper and lock screen image to a still
 //! frame of the currently active live wallpaper (issue #57), with automatic backup and
 //! restoration of the user's original Windows wallpaper / lock screen when disabled.
 //!
@@ -25,9 +25,9 @@ use std::sync::{Arc, Mutex, mpsc};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use serde::{Deserialize, Serialize};
 use weewlywall_desktop_host::enumerate_monitors;
 use weewlywall_scene::{AppSettings, WallpaperProject, WallpaperType};
-use serde::{Deserialize, Serialize};
 use windows::Foundation::{AsyncStatus, IAsyncAction, IAsyncOperation};
 use windows::Storage::StorageFile;
 use windows::Storage::Streams::DataReader;
@@ -1199,7 +1199,8 @@ mod tests {
 
     #[test]
     fn backup_roundtrips_atomically() {
-        let dir = std::env::temp_dir().join(format!("weewlywall_sw_backup_test_{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("weewlywall_sw_backup_test_{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         let path = dir.join("backup.json");
 
@@ -1265,7 +1266,8 @@ mod tests {
 
     #[test]
     fn normalizes_image_still_and_prunes_stale_generations() {
-        let dir = std::env::temp_dir().join(format!("weewlywall_sw_still_test_{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("weewlywall_sw_still_test_{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).expect("create temp dir");
 

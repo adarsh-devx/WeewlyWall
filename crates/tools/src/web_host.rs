@@ -1,4 +1,4 @@
-﻿//! Phase 3 CLI subcommands: `run-web` (multi-monitor WebView2 wallpaper host)
+//! Phase 3 CLI subcommands: `run-web` (multi-monitor WebView2 wallpaper host)
 //! and `test-web-shim` (live WebView2 + WE JS API verification on synthetic 24H2 host).
 
 use std::collections::HashMap;
@@ -69,9 +69,10 @@ pub fn cmd_run_web(args: &[String]) -> Result<(), String> {
             ));
         }
     };
-    let saved_settings =
-        weewlywall_scene::AppSettings::load_or_default(&weewlywall_scene::AppSettings::default_path())
-            .unwrap_or_default();
+    let saved_settings = weewlywall_scene::AppSettings::load_or_default(
+        &weewlywall_scene::AppSettings::default_path(),
+    )
+    .unwrap_or_default();
     let pause_policy = if has_flag(flag_args, "--no-pause") || synthetic {
         PausePolicy::disabled()
     } else {

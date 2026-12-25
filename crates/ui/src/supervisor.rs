@@ -13,8 +13,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
-use weewlywall_scene::AppSettings;
 use serde::Serialize;
+use weewlywall_scene::AppSettings;
 
 use crate::i18n::{tr_fmt, tr_or};
 use crate::static_wallpaper::StaticWallpaperSyncer;

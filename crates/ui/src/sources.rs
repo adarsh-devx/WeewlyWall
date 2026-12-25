@@ -852,11 +852,7 @@ where
 pub fn validate_allowed_download_url(url: &str) -> Result<(), String> {
     let (host, _) = split_https_url(url)?;
     let low = host.to_ascii_lowercase();
-    let allowed = matches!(
-        low.as_str(),
-        "motionbgs.com"
-            | "www.motionbgs.com"
-    );
+    let allowed = matches!(low.as_str(), "motionbgs.com" | "www.motionbgs.com");
     if !allowed {
         return Err(format!("Untrusted download host `{host}` blocked"));
     }
@@ -1046,5 +1042,4 @@ mod tests {
         }
         assert_eq!(found.as_deref(), Some("https://motionbgs.com/dl/4k/10536"));
     }
-
 }

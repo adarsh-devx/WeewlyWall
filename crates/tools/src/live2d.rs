@@ -367,8 +367,10 @@ pub(crate) fn cmd_run_live2d(args: &[String]) -> Result<(), String> {
         start_hidden: true,
     })
     .map_err(|e| e.to_string())?;
-    let dx12_presentation =
-        crate::scene_runner::resolve_dx12_presentation(presentation_flag, host.embed_target().mode)?;
+    let dx12_presentation = crate::scene_runner::resolve_dx12_presentation(
+        presentation_flag,
+        host.embed_target().mode,
+    )?;
 
     let gpu_cfg = GpuContextConfig {
         backend,

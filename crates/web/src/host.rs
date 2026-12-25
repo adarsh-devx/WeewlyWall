@@ -1,4 +1,4 @@
-﻿//! Per-monitor WebView2 wallpaper host powered by `wry` (`build_as_child`).
+//! Per-monitor WebView2 wallpaper host powered by `wry` (`build_as_child`).
 
 use std::cell::Cell;
 use std::collections::BTreeMap;
@@ -6,9 +6,9 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-use weewlywall_scene::WallpaperProject;
 use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use serde_json::Value;
+use weewlywall_scene::WallpaperProject;
 use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
 use windows::Win32::UI::WindowsAndMessaging::{
     EnumChildWindows, GWL_EXSTYLE, GetClassNameW, GetWindowLongPtrW, IsWindow, PostMessageW,

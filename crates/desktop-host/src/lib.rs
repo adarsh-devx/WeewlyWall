@@ -1,19 +1,13 @@
-﻿//! Windows desktop wallpaper window hosting (Progman/WorkerW embedding,
+//! Windows desktop wallpaper window hosting (Progman/WorkerW embedding,
 //! multi-monitor lifecycle, DPI handling, fullscreen/battery pause, and input forwarding).
 
 #[cfg(windows)]
 pub mod app_embed;
 #[cfg(windows)]
 pub mod embed;
-#[cfg_attr(
-    not(windows),
-    path = "error_unsupported.rs"
-)]
+#[cfg_attr(not(windows), path = "error_unsupported.rs")]
 pub mod error;
-#[cfg_attr(
-    not(windows),
-    path = "host_unsupported.rs"
-)]
+#[cfg_attr(not(windows), path = "host_unsupported.rs")]
 #[cfg(windows)]
 pub mod host;
 #[cfg(windows)]

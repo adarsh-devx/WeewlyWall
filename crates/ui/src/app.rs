@@ -528,7 +528,8 @@ impl UiApp {
         let (update_progress_tx, update_progress_rx) = mpsc::channel();
         let (install_update_tx, install_update_rx) = mpsc::channel();
         let we_installed =
-            weewlywall_scene::resolve_we_assets_dir(settings.we_assets_override.as_deref()).is_some();
+            weewlywall_scene::resolve_we_assets_dir(settings.we_assets_override.as_deref())
+                .is_some();
         let accent = read_windows_accent_palette();
 
         let auto_check_updates = settings.check_for_updates && config.max_seconds.is_none();
@@ -1479,8 +1480,7 @@ impl UiApp {
                     }),
                     (Ok(()), None) => Some(UiToast {
                         kind: "ok".into(),
-                        message: self
-                            .tr_ui("toast.displaySaved", "Display settings saved"),
+                        message: self.tr_ui("toast.displaySaved", "Display settings saved"),
                     }),
                 };
                 self.push_state_to_ui(toast);

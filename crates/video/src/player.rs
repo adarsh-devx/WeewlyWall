@@ -575,5 +575,4 @@ mod tests {
         assert!(high.contains(&("dscale", "mitchell")));
         assert!(high.contains(&("dither-depth", "auto")));
     }
-
 }

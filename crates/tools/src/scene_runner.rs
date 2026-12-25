@@ -1,4 +1,4 @@
-﻿//! Phase 4b CLI subcommands:
+//! Phase 4b CLI subcommands:
 //! - `render-scene`: deterministic off-screen PNG rendering of Wallpaper Engine scenes.
 //! - `compare`: quantitative visual parity diff (PSNR, SSIM, p99 error, amplified diff PNG).
 //! - `run-scene`: live multi-monitor behind-icons scene wallpaper runner.
@@ -13,7 +13,9 @@ use std::time::Instant;
 use weewlywall_audio::{
     AudioSpectrumSnapshot, MediaMetadataSnapshot, MediaPlaybackState as AudioMediaPlaybackState,
 };
-use weewlywall_audio::{OtherAudioMonitor, SceneSoundPlayer, SmtcMediaMonitor, WasapiLoopbackCapture};
+use weewlywall_audio::{
+    OtherAudioMonitor, SceneSoundPlayer, SmtcMediaMonitor, WasapiLoopbackCapture,
+};
 use weewlywall_desktop_host::{
     DesktopHost, DesktopHostConfig, FullscreenPauseScope, PausePolicy, SurfaceCompositionHint,
     SystemTrayIcon, TrayCommand, enable_per_monitor_dpi_awareness, trim_process_working_set,
@@ -85,9 +87,10 @@ pub(crate) fn cmd_render_scene(args: &[String]) -> Result<(), String> {
         ..SceneQualityConfig::default()
     };
     if use_saved_props {
-        let saved_settings =
-            weewlywall_scene::AppSettings::load_or_default(&weewlywall_scene::AppSettings::default_path())
-                .unwrap_or_default();
+        let saved_settings = weewlywall_scene::AppSettings::load_or_default(
+            &weewlywall_scene::AppSettings::default_path(),
+        )
+        .unwrap_or_default();
         let mut overrides = saved_settings.property_overrides_for_path(&scene_path);
         if let Some(ref pdir) = preset_dir {
             overrides.extend(saved_settings.property_overrides_for_path(pdir));
@@ -387,9 +390,9 @@ impl SceneRenderBundle {
         {
             merged_overrides.extend(pproj.preset_overrides());
         }
-        if let Ok(settings) =
-            weewlywall_scene::AppSettings::load_or_default(&weewlywall_scene::AppSettings::default_path())
-        {
+        if let Ok(settings) = weewlywall_scene::AppSettings::load_or_default(
+            &weewlywall_scene::AppSettings::default_path(),
+        ) {
             quality = SceneQualityConfig::from_settings(&settings);
             let disp = settings.display_override_for_path(preset_dir.unwrap_or(scene_path));
             quality.alignment = SceneAlignment::parse(&disp.alignment);
@@ -494,9 +497,10 @@ pub(crate) fn cmd_run_scene(args: &[String]) -> Result<(), String> {
     let dpi_status = enable_per_monitor_dpi_awareness();
     let stop_flag = install_ctrlc_flag()?;
 
-    let saved_settings =
-        weewlywall_scene::AppSettings::load_or_default(&weewlywall_scene::AppSettings::default_path())
-            .unwrap_or_default();
+    let saved_settings = weewlywall_scene::AppSettings::load_or_default(
+        &weewlywall_scene::AppSettings::default_path(),
+    )
+    .unwrap_or_default();
     let pause_policy = if no_pause {
         PausePolicy::disabled()
     } else {

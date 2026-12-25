@@ -8,8 +8,8 @@
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap};
 
-use weewlywall_pkg::{MdlAnimation, MdlAnimationMode, MdlAttachment, MdlBoneKeyframe, MdlFile};
 use serde_json::Value;
+use weewlywall_pkg::{MdlAnimation, MdlAnimationMode, MdlAttachment, MdlBoneKeyframe, MdlFile};
 
 /// Decomposed local bone transform (`T * Rz * Ry * Rx * S`).
 #[derive(Debug, Clone, Copy, PartialEq)]

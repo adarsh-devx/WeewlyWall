@@ -12,11 +12,11 @@ use std::f32::consts::TAU;
 use std::mem::size_of;
 use std::sync::Arc;
 
+use serde_json::Value;
 use weewlywall_pkg::{TexFile, TexSpriteFrame};
 use weewlywall_scene::{
     MaterialDefinition, ParticleDefinition, ParticleEntry, ParticleInstanceOverride, parse_vec3_str,
 };
-use serde_json::Value;
 
 use crate::assets::SceneAssetSource;
 use crate::context::GpuContext;

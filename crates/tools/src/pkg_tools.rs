@@ -1,4 +1,4 @@
-﻿//! Phase 4a CLI subcommands: `pkg-extract`, `tex-to-png`, and `scene-dump`.
+//! Phase 4a CLI subcommands: `pkg-extract`, `tex-to-png`, and `scene-dump`.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -12,14 +12,12 @@ use weewlywall_scene::{
 
 /// `weewlywall-tools pkg-extract <input.pkg> <output-dir>`
 pub fn cmd_pkg_extract(args: &[String]) -> Result<(), String> {
-    let pkg_path = args
-        .first()
-        .map(Path::new)
-        .ok_or_else(|| "usage: weewlywall-tools pkg-extract <input.pkg> <output-dir>".to_string())?;
-    let out_dir = args
-        .get(1)
-        .map(Path::new)
-        .ok_or_else(|| "usage: weewlywall-tools pkg-extract <input.pkg> <output-dir>".to_string())?;
+    let pkg_path = args.first().map(Path::new).ok_or_else(|| {
+        "usage: weewlywall-tools pkg-extract <input.pkg> <output-dir>".to_string()
+    })?;
+    let out_dir = args.get(1).map(Path::new).ok_or_else(|| {
+        "usage: weewlywall-tools pkg-extract <input.pkg> <output-dir>".to_string()
+    })?;
 
     let archive = PkgArchive::open(pkg_path).map_err(|e| e.to_string())?;
     let total_bytes: usize = archive.entries().iter().map(|e| e.length).sum();

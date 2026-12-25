@@ -4,13 +4,13 @@
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use weewlywall_desktop_host::MonitorInfo;
 use weewlywall_scene::{
     AppRule, AppSettings, ComboOption, LibraryScanResult, MonitorPlaylistConfig, NamedPlaylist,
     ProjectProperty, WallpaperLibraryEntry, WallpaperType, normalize_wallpaper_key,
 };
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
 
 use crate::sources::{ExternalSourceQuery, ExternalWallpaperItem};
 use crate::supervisor::SupervisorStatus;

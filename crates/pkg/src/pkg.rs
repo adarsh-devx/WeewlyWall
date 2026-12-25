@@ -327,8 +327,8 @@ mod tests {
         static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
         let root = loop {
             let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-            let dir =
-                std::env::temp_dir().join(format!("weewlywall-pkg-extract-{}-{n}", std::process::id()));
+            let dir = std::env::temp_dir()
+                .join(format!("weewlywall-pkg-extract-{}-{n}", std::process::id()));
             match fs::create_dir(&dir) {
                 Ok(()) => break dir,
                 Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => continue,

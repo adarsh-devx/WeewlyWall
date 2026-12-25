@@ -18,8 +18,7 @@ pub use mpv_ffi::{
 };
 #[cfg(windows)]
 pub use player::{
-    MpvRenderBackend, VideoPlaybackStats, VideoPlayer, VideoPlayerConfig,
-    VideoScalingQuality,
+    MpvRenderBackend, VideoPlaybackStats, VideoPlayer, VideoPlayerConfig, VideoScalingQuality,
 };
 pub use scaling::{MpvScalingOptions, VideoScaleMode};
 

@@ -48,8 +48,6 @@ pub struct AppRule {
     pub action: AppRuleAction,
 }
 
-
-
 /// Per-wallpaper display alignment and color/tone adjustment overrides (#11).
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct WallpaperDisplayOverride {
@@ -199,8 +197,6 @@ pub struct MonitorWallpaperAssignment {
     #[serde(default)]
     pub property_overrides: BTreeMap<String, Value>,
 }
-
-
 
 /// Top-level persistent `weewlywall` configuration.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -840,7 +836,11 @@ fn normalize_playlist_item(path: &str) -> String {
 /// Normalizes a filesystem path into a lookup key.
 #[must_use]
 pub fn normalize_wallpaper_key(path: &Path) -> String {
-    let trimmed = path.to_string_lossy().trim().trim_end_matches(['\\', '/']).replace('\\', "/");
+    let trimmed = path
+        .to_string_lossy()
+        .trim()
+        .trim_end_matches(['\\', '/'])
+        .replace('\\', "/");
     trimmed.to_ascii_lowercase()
 }
 
